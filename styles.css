@@ -537,3 +537,28 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 @media(max-width:640px){
   .hero h1 .hero-line{display:block}
 }
+
+
+/* About page: company-first introduction and consistent orange section headings. */
+.about-page .page-banner h1,
+.about-page .guide h2,
+.about-page .about-story h2 {
+  color: var(--saffron);
+}
+.about-page .founder-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 28px;
+}
+.about-page .founder-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+@media(max-width:520px) {
+  .about-page .founder-photos {
+    gap: 12px;
+  }
+}
