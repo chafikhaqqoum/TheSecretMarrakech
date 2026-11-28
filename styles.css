@@ -531,3 +531,9 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 
 /* Brand accent for the Home and About headings updated in November 2026. */
 .orange-heading{color:var(--saffron)!important}
+
+
+/* Homepage hero: keep the headline to five deliberate lines on small screens. */
+@media(max-width:640px){
+  .hero h1 .hero-line{display:block}
+}
