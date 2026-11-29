@@ -593,3 +593,20 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
   gap: 24px;
   margin-top: 28px;
 }
+
+/* Activities cards: share the Tours card system while allowing longer descriptions. */
+.activities-picker-section{background:var(--paper-2);padding-top:54px}
+.activities-grid .activity-card{height:100%}
+.activity-card .tour-photo{height:230px}
+.activity-photo-label{position:absolute;left:12px;bottom:12px;padding:4px 9px;border-radius:3px;background:rgba(23,38,42,.72);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.04em;text-transform:uppercase}
+.activity-category{display:block;margin-bottom:8px;color:var(--saffron-deep);font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.activity-description{min-height:82px;margin:8px 0 16px;color:var(--ink-soft);font-size:13px;line-height:1.55}
+.activities-image-note{margin:26px 0 0;color:var(--ink-soft);font-size:12px;text-align:center}
+.activities-contact-strip{background:var(--majorelle);color:#fff;padding:64px 0}
+.activities-contact-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:36px}
+.activities-contact-strip .eyebrow{color:#ffd1c3}
+.activities-contact-strip h2{max-width:650px;margin:10px 0;color:#fff;font-size:clamp(27px,3.5vw,40px)}
+.activities-contact-strip p{max-width:620px;color:rgba(255,255,255,.84)}
+.activities-contact-strip .btn{flex-shrink:0}
+@media(max-width:820px){.activities-contact-strip .wrap{align-items:flex-start;flex-direction:column}}
+@media(max-width:640px){.activity-card .tour-photo{height:220px}.activity-description{min-height:0}.activities-contact-strip{padding:52px 0}}
