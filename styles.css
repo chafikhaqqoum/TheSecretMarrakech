@@ -575,6 +575,7 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 
 /* About page: align the company introduction beside taller imagery, echoing the homepage guide section. */
 .about-page .about-intro .guide-photos .photo-main {
+  height: clamp(400px, 42vw, 500px);
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
