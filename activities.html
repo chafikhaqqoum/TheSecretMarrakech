@@ -6,14 +6,48 @@
 <meta charset="UTF-8">
 <link rel="icon" href="images/brand-logo.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Activities Coming Soon | The Secret Marrakech</title>
-<meta name="description" content="We're preparing more ways to discover Marrakech and experience Morocco. In the meantime, explore our guided tours or contact The Secret Marrakech to plan your trip.">
-<meta name="robots" content="noindex, follow">
+<title>Marrakech Activities & Local Experiences | The Secret Marrakech</title>
+<meta name="description" content="Discover memorable things to do in Marrakech, from traditional hammam and cooking classes to hot air balloon rides, quad biking and local markets.">
 <link rel="canonical" href="https://www.thesecretmarrakech.com/activities.html">
+<link rel="alternate" hreflang="en" href="https://www.thesecretmarrakech.com/activities.html">
+<link rel="alternate" hreflang="fr" href="https://www.thesecretmarrakech.com/fr/activities.html">
+<link rel="alternate" hreflang="x-default" href="https://www.thesecretmarrakech.com/activities.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marrakech Activities & Local Experiences | The Secret Marrakech">
+<meta property="og:description" content="Discover memorable things to do in Marrakech, from traditional hammam and cooking classes to hot air balloon rides, quad biking and local markets.">
+<meta property="og:url" content="https://www.thesecretmarrakech.com/activities.html">
+<meta property="og:image" content="https://www.thesecretmarrakech.com/images/gallery/majorelle-garden-villa-blue-yellow-curtains.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marrakech Activities & Local Experiences | The Secret Marrakech">
+<meta name="twitter:description" content="Discover memorable things to do in Marrakech, from traditional hammam and cooking classes to hot air balloon rides, quad biking and local markets.">
+<meta name="twitter:image" content="https://www.thesecretmarrakech.com/images/gallery/majorelle-garden-villa-blue-yellow-curtains.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.thesecretmarrakech.com/activities.html#webpage",
+  "url": "https://www.thesecretmarrakech.com/activities.html",
+  "name": "Marrakech Activities",
+  "description": "Discover memorable things to do in Marrakech, from traditional hammam and cooking classes to hot air balloon rides, quad biking and local markets.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Activities and experiences in Marrakech",
+    "numberOfItems": 6,
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"item":{"@type":"TouristTrip","name":"Traditional Weekly Market"}},
+      {"@type":"ListItem","position":2,"item":{"@type":"TouristTrip","name":"Traditional Moroccan Hammam"}},
+      {"@type":"ListItem","position":3,"item":{"@type":"TouristTrip","name":"Marrakech Cooking Class"}},
+      {"@type":"ListItem","position":4,"item":{"@type":"TouristTrip","name":"Hot Air Balloon Experience"}},
+      {"@type":"ListItem","position":5,"item":{"@type":"TouristTrip","name":"Quad Biking in the Palmeraie"}},
+      {"@type":"ListItem","position":6,"item":{"@type":"TouristTrip","name":"Camel Riding in the Palmeraie"}}
+    ]
+  }
+}
+</script>
 </head>
 <body>
 {% include header.html %}
@@ -29,13 +63,13 @@
     </button>
   </div>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="tours.html" aria-current="page" class="active-nav">Tours &amp; Activities</a>
-    <a href="services.html">Services</a>
-    <a href="marrakech-travel-guide.html">Guide</a>
-    <a href="FAQ.html">FAQ</a>
-    <a href="contact.html">Contact</a>
+    <a href="index.html" >Home</a>
+    <a href="about.html" >About</a>
+    <a href="tours.html" aria-current="page" class="active-nav">Tours & Activities</a>
+    <a href="services.html" >Services</a>
+    <a href="marrakech-travel-guide.html" >Guide</a>
+    <a href="FAQ.html" >FAQ</a>
+    <a href="contact.html" >Contact</a>
   </nav>
   <a href="#" class="language-switch mobile-language-switch" data-language-switch aria-label="Passer en français">FR</a>
   <a href="#planTripModal" class="btn btn-primary" data-plan-trip-trigger>Plan Your Trip</a>
@@ -43,21 +77,125 @@
 <section class="page-banner">
   <div class="wrap">
     <span class="eyebrow">Activities</span>
-    <h1>Something Special Is Coming Soon</h1>
-    <p>We're working on bringing you more ways to discover Marrakech and experience Morocco.</p>
+    <h1>Experience More of Marrakech</h1>
+    <p>From everyday local life to memorable cultural and outdoor experiences, discover more ways to enjoy Marrakech and its surroundings.</p>
   </div>
 </section>
-<section class="shop-soon">
+<section class="tour-picker-section activities-picker-section" id="activities">
   <div class="wrap">
-    <div class="icon-badge" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M18.36 5.64l-2.12 2.12M7.76 16.24l-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg>
+    <div class="section-head">
+      <span class="eyebrow">Local experiences</span>
+      <h2>Choose your next experience.</h2>
+      <p>Explore the experiences below. Prices, schedules and final details are being confirmed, so contact us for current availability.</p>
     </div>
-    <h2>We're putting the finishing touches on it.</h2>
-    <p>In the meantime, explore our guided tours or get in touch. We'd be happy to help you plan your Marrakech experience.</p>
-    <div class="shop-preview">
-      <a href="tours.html" class="btn btn-primary">Explore Guided Tours</a>
-      <a href="contact.html" class="btn btn-ghost">Get in Touch</a>
+    <div class="tours-grid activities-grid">
+      <a class="tour-card activity-card" href="contact.html?experience=weekly-market" aria-label="Ask about Traditional Weekly Market">
+        <div class="tour-photo">
+          <img src="https://images.unsplash.com/photo-1762380831564-82c895083889?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Local shoppers browsing a traditional Moroccan market" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Local culture & food</span>
+          <h3>Traditional Weekly Market</h3>
+          <p class="activity-description">Step beyond the city and discover a traditional weekly market where nearby communities shop, trade and catch up. Enjoy a simple local lunch and experience everyday life in the Marrakech region.</p>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details & pricing</small>On request</span>
+            <span class="tour-cta">Enquire</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card activity-card" href="contact.html?experience=hammam" aria-label="Ask about Traditional Moroccan Hammam">
+        <div class="tour-photo">
+          <img src="https://images.pexels.com/photos/33279021/pexels-photo-33279021.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Traditional Moroccan hammam oils and bathing products" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Wellness & tradition</span>
+          <h3>Traditional Moroccan Hammam</h3>
+          <p class="activity-description">Slow down with a traditional Moroccan hammam ritual. Discover the local bathing culture and enjoy a moment of warmth, cleansing and relaxation.</p>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details & pricing</small>On request</span>
+            <span class="tour-cta">Enquire</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card activity-card" href="contact.html?experience=cooking-class" aria-label="Ask about Marrakech Cooking Class">
+        <div class="tour-photo">
+          <img src="https://images.pexels.com/photos/36984667/pexels-photo-36984667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Traditional Moroccan vegetable tagine prepared for a cooking experience" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Food & culture</span>
+          <h3>Marrakech Cooking Class</h3>
+          <p class="activity-description">Join a local family in the kitchen and learn to prepare Moroccan favourites such as tagine and tanjia, then enjoy the dishes you have made together.</p>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details & pricing</small>On request</span>
+            <span class="tour-cta">Enquire</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card activity-card" href="contact.html?experience=hot-air-balloon" aria-label="Ask about Hot Air Balloon Experience">
+        <div class="tour-photo">
+          <img src="https://images.unsplash.com/photo-1750008415039-65c10dcbb4a5?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Hot air balloons above the Agafay landscape near Marrakech at sunrise" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Outdoor adventure</span>
+          <h3>Hot Air Balloon Experience</h3>
+          <p class="activity-description">Take to the skies at sunrise for a memorable view across the countryside surrounding Marrakech, with the Atlas Mountains on the horizon on clear mornings.</p>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details & pricing</small>On request</span>
+            <span class="tour-cta">Enquire</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card activity-card" href="contact.html?experience=quad-biking" aria-label="Ask about Quad Biking in the Palmeraie">
+        <div class="tour-photo">
+          <img src="https://images.pexels.com/photos/27549788/pexels-photo-27549788.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Rider on a quad bike in the Marrakech Palmeraie" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Outdoor adventure</span>
+          <h3>Quad Biking in the Palmeraie</h3>
+          <p class="activity-description">Explore the palm-grove landscape on a quad-bike adventure. Ask us about the route, available departure times and practical arrangements.</p>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details & pricing</small>On request</span>
+            <span class="tour-cta">Enquire</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card activity-card" href="contact.html?experience=camel-ride" aria-label="Ask about Camel Riding in the Palmeraie">
+        <div class="tour-photo">
+          <img src="https://images.pexels.com/photos/41033499/pexels-photo-41033499.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Camel caravan in the landscape near Marrakech" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Outdoor adventure</span>
+          <h3>Camel Riding in the Palmeraie</h3>
+          <p class="activity-description">Enjoy a relaxed camel ride among the palm groves and discover a quieter, more traditional landscape just outside the city.</p>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details & pricing</small>On request</span>
+            <span class="tour-cta">Enquire</span>
+          </div>
+        </div>
+      </a>
     </div>
+    <p class="activities-image-note">Images are illustrative and will be updated as each experience is finalized.</p>
+  </div>
+</section>
+<section class="activities-contact-strip">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Need help choosing?</span>
+      <h2>Let's find the right experience for your stay.</h2>
+      <p>Tell us what you have in mind and we’ll help you check the options and arrangements.</p>
+    </div>
+    <a href="contact.html" class="btn btn-primary">Get in Touch</a>
   </div>
 </section>
 {% include footer.html %}
