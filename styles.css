@@ -613,3 +613,20 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 .activities-contact-strip .btn{flex-shrink:0}
 @media(max-width:820px){.activities-contact-strip .wrap{align-items:flex-start;flex-direction:column}}
 @media(max-width:640px){.activity-card .tour-photo{height:220px}.activity-description{min-height:0}.activities-contact-strip{padding:52px 0}}
+
+/* Align homepage and About introductions to the top of their images on desktop. */
+@media (min-width: 821px) {
+  .guide#guide .wrap,
+  .about-page .about-intro .wrap {
+    align-items: start;
+  }
+
+  .guide#guide .guide-info h2 {
+    margin-top: 0;
+  }
+
+  .about-page .about-intro .guide-info {
+    align-self: start;
+    justify-content: flex-start;
+  }
+}
