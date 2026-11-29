@@ -562,3 +562,8 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
     gap: 12px;
   }
 }
+
+
+/* Homepage tour-card descriptions and clear starting-price context */
+.tour-card-desc{font-size:13px;line-height:1.5;color:var(--ink-soft);margin:0 0 12px}
+.tour-price-note{font-size:13px!important;line-height:1.5;margin-top:8px!important;color:var(--ink-soft)}
