@@ -256,6 +256,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </div>
+    <div class="carousel-pagination" data-carousel-pagination aria-label="Guided tours carousel position"></div>
   </div>
 </section>
 
@@ -554,6 +555,7 @@
         </div>
       </a>
     </div>
+    <div class="carousel-pagination" data-carousel-pagination aria-label="Activities carousel position"></div>
   </div>
 
   </section>
@@ -702,30 +704,62 @@
 
 {% include footer.html %}
 <script>
-  // Horizontal guided-tour carousel controls.
-  document.querySelectorAll('[data-horizontal-carousel]').forEach(carousel => {
+  // Shared carousel controls and mobile pagination for Guided Tours and Activities.
+  document.querySelectorAll('.guided-tours-carousel, .activities-section').forEach(carousel => {
     const track = carousel.querySelector('.tours-grid');
+    if (!track) return;
     const previous = carousel.querySelector('[data-carousel-prev]');
     const next = carousel.querySelector('[data-carousel-next]');
-    if (!track || !previous || !next) return;
+    const pagination = carousel.parentElement.querySelector('[data-carousel-pagination]');
+    const cards = Array.from(track.querySelectorAll('.tour-card'));
+    let dots = [];
 
-    const updateArrows = () => {
+    const updatePosition = () => {
       const maxScroll = track.scrollWidth - track.clientWidth;
-      previous.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= maxScroll - 2;
-      carousel.classList.toggle('is-overflowing', maxScroll > 2);
+      if (previous && next) {
+        previous.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= maxScroll - 2;
+        carousel.classList.toggle('is-overflowing', maxScroll > 2);
+      }
+      if (dots.length) {
+        const current = cards.reduce((bestIndex, card, index) => {
+          const distance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
+          return distance < Math.abs(cards[bestIndex].offsetLeft - track.offsetLeft - track.scrollLeft) ? index : bestIndex;
+        }, 0);
+        dots.forEach((dot, index) => {
+          dot.setAttribute('aria-current', String(index === current));
+        });
+      }
     };
-    const scrollCards = direction => {
-      const card = track.querySelector('.tour-card');
-      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 26;
-      const distance = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
-      track.scrollBy({ left: direction * distance, behavior: 'smooth' });
-    };
-    previous.addEventListener('click', () => scrollCards(-1));
-    next.addEventListener('click', () => scrollCards(1));
-    track.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows);
-    updateArrows();
+
+    if (previous && next) {
+      const scrollCards = direction => {
+        const card = cards[0];
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 26;
+        const distance = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+        track.scrollBy({ left: direction * distance, behavior: 'smooth' });
+      };
+      previous.addEventListener('click', () => scrollCards(-1));
+      next.addEventListener('click', () => scrollCards(1));
+    }
+
+    if (pagination && cards.length > 1) {
+      cards.forEach((card, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Show card ${index + 1} of ${cards.length}`);
+        dot.setAttribute('aria-current', String(index === 0));
+        dot.addEventListener('click', () => {
+          track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        });
+        pagination.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    track.addEventListener('scroll', updatePosition, { passive: true });
+    window.addEventListener('resize', updatePosition);
+    updatePosition();
   });
 
   // Each section manages its own cards and expandable detail panel.
