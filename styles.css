@@ -753,3 +753,51 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
     flex-basis: min(84vw, 340px);
   }
 }
+
+
+/* Slightly taller image areas give both card carousels a better visual balance. */
+.tour-picker-section:not(.activities-section) .guided-tours-carousel .tour-photo,
+.activities-section .activity-card .tour-photo {
+  height: 248px;
+}
+@media(max-width:640px) {
+  .tour-picker-section:not(.activities-section) .guided-tours-carousel .tour-photo,
+  .activities-section .activity-card .tour-photo {
+    height: 236px;
+  }
+}
+
+/* Compact mobile pagination dots beneath the Guided Tours and Activities carousels. */
+.carousel-pagination {
+  display:none;
+}
+@media(max-width:700px) {
+  .carousel-pagination {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    margin:2px auto 0;
+    padding:4px 0 0;
+  }
+  .carousel-pagination button {
+    display:block;
+    width:7px;
+    height:7px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:rgba(23,38,42,.24);
+    cursor:pointer;
+    transition:width .2s ease,background .2s ease,transform .2s ease;
+  }
+  .carousel-pagination button[aria-current="true"] {
+    width:19px;
+    border-radius:10px;
+    background:var(--saffron);
+  }
+  .carousel-pagination button:focus-visible {
+    outline:2px solid var(--majorelle);
+    outline-offset:4px;
+  }
+}
