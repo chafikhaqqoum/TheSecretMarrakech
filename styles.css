@@ -816,3 +816,21 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
     margin-top: 12px;
   }
 }
+
+
+/* Consistent orange-italic treatment for the complete brand name. */
+.brand,
+.mobile-menu-top .brand,
+.footer-logo-wrap .footer-brand-name {
+  color: var(--coral) !important;
+  font-style: italic;
+}
+.brand span,
+.footer-logo-wrap .footer-brand-name span {
+  color: inherit;
+  font-style: inherit;
+}
+.brand-mention {
+  color: var(--coral);
+  font-style: italic;
+}
