@@ -695,7 +695,7 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
   scrollbar-width: thin;
 }
 .activities-section .activities-grid .activity-card {
-  flex: 0 0 340px;
+  flex: 0 0 380px;
   min-width: 0;
   scroll-snap-align: start;
 }
