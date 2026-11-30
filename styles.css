@@ -834,3 +834,16 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
   color: var(--coral);
   font-style: italic;
 }
+
+/* Center the introductory content on the Marrakech Travel Guide landing page. */
+.guide-hero-grid {
+  grid-template-columns: 1fr;
+}
+.guide-hero-grid > div:first-child {
+  text-align: center;
+  margin-inline: auto;
+}
+.guide-hero-grid > div:first-child p {
+  margin-left: auto;
+  margin-right: auto;
+}
