@@ -251,7 +251,7 @@
   </div>
 </section>
 
-<div class="tour-detail-panel" id="tour-detail-panel" aria-live="polite">
+<div class="tour-detail-panel" id="tour-detail-panel" data-detail-panel aria-live="polite">
 <section class="tour-detail alt reverse is-hidden" id="bicycle-tour" data-tour-section>
   <div class="wrap tour-detail-grid">
     <div class="tour-detail-media">
@@ -491,83 +491,6 @@
 
 </div>
 
-<section class="tours-cta">
-  <p class="map-note">Vous ne trouvez pas le point de rencontre ? Voici exactement où nous retrouver 👇</p>
-  <div class="map-container">
-    <iframe src="https://www.google.com/maps?q=Argana%20Caf%C3%A9-Restaurant%2C%20Marrakech&output=embed" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Argana Café-Restaurant meeting point in Marrakech"></iframe>
-    <p class="map-link"><a href="https://maps.app.goo.gl/ebHdjzZdx59mCjrd9?g_st=ic" target="_blank" rel="noopener noreferrer">Open Argana in Google Maps ↗</a></p>
-  </div>
-
-  <div class="wrap">
-    <h2>Not sure which one fits?</h2>
-    <p>Tell me what you're curious to discover in Marrakech and I'll suggest the right private tour, or build you a custom itinerary based on your preferences.</p>
-    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-      <a href="contact.html" class="btn btn-primary">Demander des renseignements</a>
-      <a href="services.html" class="btn btn-ghost">Découvrir nos services</a>
-    </div>
-  </div>
-</section>
-
-<div class="booking-overlay" id="bookingOverlay"></div>
-<div class="booking-modal" id="bookingModal" data-intent="book" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
-  <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <h3 id="bookingTitle">Réservez votre visite</h3>
-  <span class="booking-tour-name" id="bookingTourNom">Nom de la visite</span>
-
-  <form id="bookingForm" class="contact-form" style="margin-top:0;">
-    <div class="form-group">
-      <label for="bk-name">Nom</label>
-      <input type="text" id="bk-name" name="name" required>
-    </div>
-    <div class="form-group">
-      <label for="bk-phone">Téléphone</label>
-      <input type="tel" id="bk-phone" name="phone" required>
-    </div>
-    <div class="form-group">
-      <label for="bk-email">E-mail</label>
-      <input type="email" id="bk-email" name="email" required>
-    </div>
-    <div class="booking-fields-book">
-      <div class="form-group">
-        <label for="bk-option">Choisissez le format de votre visite</label>
-        <select id="bk-option" name="option" aria-describedby="bk-option-help">
-          <option value="Public">Visite en petit groupe</option>
-          <option value="Private">Visite privée — rien que votre groupe</option>
-        </select>
-        <p class="booking-field-help" id="bk-option-help">Rejoignez un petit groupe ou réservez une visite privée pour votre groupe.</p>
-      </div>
-      <div class="form-group">
-        <label for="bk-guests">Nombre total de participants</label>
-        <input type="number" id="bk-guests" name="guests" min="1" value="2" aria-describedby="bk-guests-help" required>
-        <p class="booking-field-help" id="bk-guests-help">Indiquez le nombre total de participants, vous compris.</p>
-      </div>
-      <div class="form-group">
-        <label for="bk-date">Date souhaitée</label>
-        <input type="date" id="bk-date" name="date" required>
-      </div>
-    </div>
-    <div class="form-group">
-      <label for="bk-message">Message <span id="bkMessageOptional">(optional)</span></label>
-      <textarea id="bk-message" name="message" placeholder="Anything else I should know?"></textarea>
-    </div>
-    <div class="booking-actions">
-      <button type="button" class="btn btn-whatsapp" id="bkSendWhatsApp">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.47 14.38c-.28-.14-1.64-.81-1.9-.9-.25-.1-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.4-1.66-1.56-1.94-.16-.28-.02-.43.12-.57.13-.14.28-.32.42-.48.14-.16.18-.28.28-.46.1-.18.05-.35-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47l-.53-.01c-.18 0-.46.07-.7.35-.24.28-.92.9-.92 2.19s.94 2.54 1.07 2.71c.13.18 1.85 2.82 4.48 3.95.63.27 1.12.43 1.5.55.63.2 1.2.17 1.65.1.5-.07 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z" fill="currentColor"/></svg>
-        Envoyer un message sur WhatsApp
-      </button>
-      <button type="button" class="btn btn-email" id="bkSendE-mail">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M4 6l8 7 8-7" fill="none"/></svg>
-        Send via E-mail
-      </button>
-    </div>
-    <p class="booking-note" id="bookingNote">Indiquez vos dates ici, puis confirmez directement avec Chafik sur WhatsApp ou par e-mail. Aucun paiement automatique ne sera effectué.</p>
-    <div class="form-status" id="bkStatus"></div>
-  </form>
-</div>
-</div>
-
 <section class="tour-picker-section activities-section" id="activities" data-experience-group="activities">
   <div class="wrap">
     <div class="section-head">
@@ -688,6 +611,83 @@
     </section>
   </div>
 </section>
+
+<section class="tours-cta">
+  <p class="map-note">Vous ne trouvez pas le point de rencontre ? Voici exactement où nous retrouver 👇</p>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps?q=Argana%20Caf%C3%A9-Restaurant%2C%20Marrakech&output=embed" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Argana Café-Restaurant meeting point in Marrakech"></iframe>
+    <p class="map-link"><a href="https://maps.app.goo.gl/ebHdjzZdx59mCjrd9?g_st=ic" target="_blank" rel="noopener noreferrer">Open Argana in Google Maps ↗</a></p>
+  </div>
+
+  <div class="wrap">
+    <h2>Not sure which one fits?</h2>
+    <p>Tell me what you're curious to discover in Marrakech and I'll suggest the right private tour, or build you a custom itinerary based on your preferences.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-primary">Demander des renseignements</a>
+      <a href="services.html" class="btn btn-ghost">Découvrir nos services</a>
+    </div>
+  </div>
+</section>
+
+<div class="booking-overlay" id="bookingOverlay"></div>
+<div class="booking-modal" id="bookingModal" data-intent="book" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+  <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <h3 id="bookingTitle">Réservez votre visite</h3>
+  <span class="booking-tour-name" id="bookingTourNom">Nom de la visite</span>
+
+  <form id="bookingForm" class="contact-form" style="margin-top:0;">
+    <div class="form-group">
+      <label for="bk-name">Nom</label>
+      <input type="text" id="bk-name" name="name" required>
+    </div>
+    <div class="form-group">
+      <label for="bk-phone">Téléphone</label>
+      <input type="tel" id="bk-phone" name="phone" required>
+    </div>
+    <div class="form-group">
+      <label for="bk-email">E-mail</label>
+      <input type="email" id="bk-email" name="email" required>
+    </div>
+    <div class="booking-fields-book">
+      <div class="form-group">
+        <label for="bk-option">Choisissez le format de votre visite</label>
+        <select id="bk-option" name="option" aria-describedby="bk-option-help">
+          <option value="Public">Visite en petit groupe</option>
+          <option value="Private">Visite privée — rien que votre groupe</option>
+        </select>
+        <p class="booking-field-help" id="bk-option-help">Rejoignez un petit groupe ou réservez une visite privée pour votre groupe.</p>
+      </div>
+      <div class="form-group">
+        <label for="bk-guests">Nombre total de participants</label>
+        <input type="number" id="bk-guests" name="guests" min="1" value="2" aria-describedby="bk-guests-help" required>
+        <p class="booking-field-help" id="bk-guests-help">Indiquez le nombre total de participants, vous compris.</p>
+      </div>
+      <div class="form-group">
+        <label for="bk-date">Date souhaitée</label>
+        <input type="date" id="bk-date" name="date" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="bk-message">Message <span id="bkMessageOptional">(optional)</span></label>
+      <textarea id="bk-message" name="message" placeholder="Anything else I should know?"></textarea>
+    </div>
+    <div class="booking-actions">
+      <button type="button" class="btn btn-whatsapp" id="bkSendWhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.47 14.38c-.28-.14-1.64-.81-1.9-.9-.25-.1-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.4-1.66-1.56-1.94-.16-.28-.02-.43.12-.57.13-.14.28-.32.42-.48.14-.16.18-.28.28-.46.1-.18.05-.35-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47l-.53-.01c-.18 0-.46.07-.7.35-.24.28-.92.9-.92 2.19s.94 2.54 1.07 2.71c.13.18 1.85 2.82 4.48 3.95.63.27 1.12.43 1.5.55.63.2 1.2.17 1.65.1.5-.07 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z" fill="currentColor"/></svg>
+        Envoyer un message sur WhatsApp
+      </button>
+      <button type="button" class="btn btn-email" id="bkSendE-mail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M4 6l8 7 8-7" fill="none"/></svg>
+        Send via E-mail
+      </button>
+    </div>
+    <p class="booking-note" id="bookingNote">Indiquez vos dates ici, puis confirmez directement avec Chafik sur WhatsApp ou par e-mail. Aucun paiement automatique ne sera effectué.</p>
+    <div class="form-status" id="bkStatus"></div>
+  </form>
+</div>
+</div>
 
 {% include footer.html %}
 <script>
