@@ -492,22 +492,129 @@
 </div>
 </div>
 
-<section class="tour-picker-section activities-section" id="activities" data-experience-group="activities">
+<div class="experience-group" data-experience-group="activities">
+<section class="tour-picker-section activities-section" id="activities">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Activities</span>
       <h2>More ways to discover Marrakech.</h2>
-      <p>We’re preparing a few new experiences. Check back soon.</p>
+      <p>Explore local traditions, wellness and Moroccan cuisine through these authentic experiences. Swipe through the cards and open each one for more details.</p>
     </div>
-    <div class="activities-coming-soon">
-      <span class="activities-coming-soon-label">Coming Soon</span>
-      <h3>New experiences are on the way.</h3>
-      <p>We’re working on additional ways to explore Marrakech. In the meantime, discover our guided walking tours.</p>
-      <a class="btn btn-primary" href="#tours">Explore Tours</a>
+    <div class="tours-grid activities-grid">
+      <a href="#weekly-market" class="tour-card activity-card" data-target="weekly-market" aria-controls="weekly-market" aria-expanded="false">
+        <div class="tour-photo">
+          <img src="https://images.unsplash.com/photo-1762380831564-82c895083889?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Local shoppers browsing a traditional Moroccan market" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Local culture &amp; food</span>
+          <h3>Explore the Moroccan Weekly Market</h3>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details &amp; availability</small>On request</span>
+            <span class="tour-cta">Details</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#traditional-hammam" class="tour-card activity-card" data-target="traditional-hammam" aria-controls="traditional-hammam" aria-expanded="false">
+        <div class="tour-photo">
+          <img src="https://images.pexels.com/photos/33279021/pexels-photo-33279021.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Traditional Moroccan hammam oils and bathing products" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Wellness &amp; tradition</span>
+          <h3>Enjoy a Traditional Hammam Experience</h3>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details &amp; availability</small>On request</span>
+            <span class="tour-cta">Details</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#marrakech-cooking-class" class="tour-card activity-card" data-target="marrakech-cooking-class" aria-controls="marrakech-cooking-class" aria-expanded="false">
+        <div class="tour-photo">
+          <img src="https://images.pexels.com/photos/36984667/pexels-photo-36984667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Traditional Moroccan vegetable tagine prepared for a cooking experience" loading="lazy" decoding="async">
+          <span class="activity-photo-label">Illustrative photo</span>
+        </div>
+        <div class="tour-body">
+          <span class="activity-category">Food &amp; culture</span>
+          <h3>Marrakech Cooking Class</h3>
+          <div class="tour-foot">
+            <span class="tour-price"><small>Details &amp; availability</small>On request</span>
+            <span class="tour-cta">Details</span>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
-  <div class="tour-detail-panel" id="activity-detail-panel" data-detail-panel aria-live="polite"></div>
-</section>
+
+  </section>
+
+<div class="tour-detail-panel" id="activity-detail-panel" data-detail-panel aria-live="polite">
+    <section class="tour-detail is-hidden" id="weekly-market" data-tour-section>
+      <div class="wrap tour-detail-grid">
+        <div class="tour-detail-media">
+          <div class="tour-slider" data-slider>
+            <img class="tour-slide active" src="https://images.unsplash.com/photo-1762380831564-82c895083889?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Local shoppers browsing a traditional Moroccan market" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="tour-detail-body">
+          <span class="eyebrow">Local Culture &amp; Food</span>
+          <div class="tour-match-block">
+            <h2>Explore the Moroccan Weekly Market</h2>
+            <p class="desc">Immerse yourself in an authentic experience in the Marrakech region. Visit a traditional weekly market and see how local communities shop, trade and go about their day. Then enjoy a traditional lunch, just as locals do.</p>
+            <p class="desc">The schedule, duration, meeting point and price can be confirmed when you enquire.</p>
+            <div class="tour-detail-ctas">
+              <a class="btn btn-primary" href="contact.html?experience=weekly-market">Request Info</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour-detail alt is-hidden" id="traditional-hammam" data-tour-section>
+      <div class="wrap tour-detail-grid">
+        <div class="tour-detail-media">
+          <div class="tour-slider" data-slider>
+            <img class="tour-slide active" src="https://images.pexels.com/photos/33279021/pexels-photo-33279021.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Traditional Moroccan hammam oils and bathing products" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="tour-detail-body">
+          <span class="eyebrow">Wellness &amp; Tradition</span>
+          <div class="tour-match-block">
+            <h2>Enjoy a Traditional Hammam Experience</h2>
+            <p class="desc">Experience a traditional Moroccan hammam and discover a cherished part of local life. Enjoy a moment of relaxation and well-being while experiencing a bathing ritual that has been part of Moroccan culture for generations.</p>
+            <p class="desc">The schedule, duration, meeting point and price can be confirmed when you enquire.</p>
+            <div class="tour-detail-ctas">
+              <a class="btn btn-primary" href="contact.html?experience=hammam">Request Info</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour-detail is-hidden" id="marrakech-cooking-class" data-tour-section>
+      <div class="wrap tour-detail-grid">
+        <div class="tour-detail-media">
+          <div class="tour-slider" data-slider>
+            <img class="tour-slide active" src="https://images.pexels.com/photos/36984667/pexels-photo-36984667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Traditional Moroccan vegetable tagine prepared for a cooking experience" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="tour-detail-body">
+          <span class="eyebrow">Food &amp; Culture</span>
+          <div class="tour-match-block">
+            <h2>Marrakech Cooking Class</h2>
+            <p class="desc">Join a local family for a hands-on Moroccan cooking class. Learn how to prepare traditional Moroccan dishes and specialities such as tagine and tanjia, then enjoy the food you have made together.</p>
+            <p class="desc">The schedule, duration, meeting point and price can be confirmed when you enquire.</p>
+            <div class="tour-detail-ctas">
+              <a class="btn btn-primary" href="contact.html?experience=cooking-class">Request Info</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 
 <section class="tours-cta">
   <p class="map-note">Can't find the meeting point? Here's exactly where to go 👇</p>
