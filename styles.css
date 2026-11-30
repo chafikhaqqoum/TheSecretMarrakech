@@ -631,24 +631,16 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
   }
 }
 
-/* On desktop, distribute the Home and About trust badges down the full photo height. */
+/* Keep Home and About trust badges grouped naturally beside the photo on desktop. */
 @media (min-width: 821px) {
-  .guide#guide .guide-info,
-  .about-page .about-intro .guide-info {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-
   .guide#guide .badges,
   .about-page .about-intro .badges {
-    flex: 1;
+    flex: 0 0 auto;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: flex-start;
-    gap: 16px;
-    margin-top: 28px;
+    gap: 12px;
+    margin-top: 24px;
   }
 }
 
