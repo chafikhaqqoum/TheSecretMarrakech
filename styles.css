@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&display=swap');
 :root{
   --paper:#FFFFFF;
   --paper-2:#F2F8F7;
@@ -854,4 +855,27 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 .guide-hero-grid > div:first-child p {
   margin-left: auto;
   margin-right: auto;
+}
+
+
+/* Match the text wordmark to the logo's tall, lightly weighted uppercase lettering. */
+#siteHeader .brand,
+.mobile-menu-top .brand,
+.footer-logo-wrap .footer-brand-name {
+  color: var(--coral) !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+#siteHeader .brand span,
+.mobile-menu-top .brand span,
+.footer-logo-wrap .footer-brand-name span {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
 }
