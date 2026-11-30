@@ -654,3 +654,10 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
   }
 }
 
+
+
+/* Tour detail practical facts: orange line icons, consistent across languages. */
+.tour-facts .tour-fact{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:10px}
+.tour-facts .tour-fact-icon{display:grid;place-items:center;width:22px;height:22px;color:var(--saffron);margin-top:1px}
+.tour-facts .tour-fact-icon svg{display:block;width:20px;height:20px}
+.tour-facts .tour-fact-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
