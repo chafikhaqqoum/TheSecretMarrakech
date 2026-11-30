@@ -879,3 +879,20 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
   letter-spacing: inherit !important;
   text-transform: inherit !important;
 }
+
+
+/* Center homepage section headings while keeping the Plan Your Visit section left-aligned. */
+.guide#guide .guide-info h2 {
+  text-align: center;
+}
+#tours > .wrap > .section-head,
+.travel-guide-home .section-head {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+#tours > .wrap > .section-head p,
+.travel-guide-home .section-head p {
+  margin-left: auto;
+  margin-right: auto;
+}
