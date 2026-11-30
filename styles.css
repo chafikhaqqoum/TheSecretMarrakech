@@ -804,3 +804,15 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
     outline-offset:4px;
   }
 }
+
+
+/* Give the two calls to action in the travel-guide closing section clear separation. */
+.guide-bottom-cta .btn + .btn {
+  margin-left: 16px;
+}
+@media(max-width:640px) {
+  .guide-bottom-cta .btn + .btn {
+    margin-left: 10px;
+    margin-top: 12px;
+  }
+}
