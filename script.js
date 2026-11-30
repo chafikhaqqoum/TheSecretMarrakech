@@ -563,3 +563,36 @@ if (contactForm) {
   watch();
   new MutationObserver(watch).observe(document.body, {subtree:true,childList:true,characterData:true});
 })();
+
+
+// Give visible mentions of the business name a consistent brand treatment.
+(() => {
+  const phrase = 'The Secret Marrakech';
+  const excluded = 'SCRIPT, STYLE, NOSCRIPT, TEXTAREA, INPUT, OPTION, SVG, TITLE';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest(excluded) || parent.closest('.brand, .footer-brand-name, .brand-mention')) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return node.nodeValue.includes(phrase) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const parts = node.nodeValue.split(phrase);
+    if (parts.length < 2) return;
+    const fragment = document.createDocumentFragment();
+    parts.forEach((part, index) => {
+      if (part) fragment.appendChild(document.createTextNode(part));
+      if (index < parts.length - 1) {
+        const span = document.createElement('span');
+        span.className = 'brand-mention';
+        span.textContent = phrase;
+        fragment.appendChild(span);
+      }
+    });
+    node.parentNode.replaceChild(fragment, node);
+  });
+})();
