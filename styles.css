@@ -581,7 +581,6 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 
 
 /* About page: company-first introduction and consistent orange section headings. */
-.about-page .page-banner h1,
 .about-page .guide h2,
 .about-page .about-story h2 {
   color: var(--saffron);
