@@ -522,10 +522,11 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 .carousel-arrow:hover:not(:disabled){background:var(--saffron);border-color:var(--saffron);color:#fff}
 .carousel-arrow:disabled{opacity:.3;cursor:default}
 @media(max-width:700px){
-  .tour-picker-section:not(.activities-section) .guided-tours-carousel{gap:7px}
+  /* Match the Activities cards on mobile: full-width swipe track with a peek at the next card. */
+  .tour-picker-section:not(.activities-section) .guided-tours-carousel{display:block}
   .tour-picker-section:not(.activities-section) .guided-tours-carousel .tours-grid{gap:16px}
   .tour-picker-section:not(.activities-section) .guided-tours-carousel .tour-card{flex-basis:min(84vw,340px)}
-  .carousel-arrow{flex-basis:32px;width:32px;height:32px}
+  .tour-picker-section:not(.activities-section) .guided-tours-carousel .carousel-arrow{display:none}
 }
 .activities-section{
   padding:76px 0 84px;
