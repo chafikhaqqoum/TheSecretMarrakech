@@ -818,21 +818,29 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 }
 
 
-/* Consistent orange-italic treatment for the complete brand name. */
-.brand,
+/* Refined solid-orange brand wordmark in the navigation and footer only. */
+#siteHeader .brand,
 .mobile-menu-top .brand,
 .footer-logo-wrap .footer-brand-name {
   color: var(--coral) !important;
-  font-style: italic;
+  font-family: 'Work Sans', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
-.brand span,
+#siteHeader .brand span,
+.mobile-menu-top .brand span,
 .footer-logo-wrap .footer-brand-name span {
   color: inherit;
-  font-style: inherit;
+  font-style: normal;
+  font-weight: inherit;
 }
-.brand-mention {
-  color: var(--coral);
-  font-style: italic;
+
+/* Keep footer contact labels muted and make every contact value consistent. */
+.footer-contact p strong,
+.footer-contact p a {
+  color: #ffffff;
+  font-weight: 600;
 }
 
 /* Center the introductory content on the Marrakech Travel Guide landing page. */
