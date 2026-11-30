@@ -679,3 +679,40 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 .about-page .about-tour-links a:active {
   color: var(--saffron);
 }
+
+
+/* Horizontally swipeable activity cards on the Tours & Activities page */
+.activities-section .activities-grid {
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 18px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.activities-section .activities-grid .activity-card {
+  flex: 0 0 340px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.activities-section .activity-photo-label {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.92);
+  color: var(--ink-soft);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+@media(max-width:600px) {
+  .activities-section .activities-grid .activity-card {
+    flex-basis: min(84vw, 340px);
+  }
+}
