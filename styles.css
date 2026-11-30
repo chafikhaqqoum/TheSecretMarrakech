@@ -805,3 +805,23 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
     outline-offset:4px;
   }
 }
+
+
+/* Give the Activities carousel the same desktop arrow navigation as Guided Tours. */
+.activities-section .activities-carousel {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.activities-section .activities-carousel .activities-grid {
+  flex:1 1 auto;
+  min-width:0;
+}
+@media(max-width:700px) {
+  .activities-section .activities-carousel {
+    display:block;
+  }
+  .activities-section .activities-carousel .carousel-arrow {
+    display:none;
+  }
+}
