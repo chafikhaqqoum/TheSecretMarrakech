@@ -928,3 +928,20 @@ a.btn[href*="contact.html"]:active,
 .home-page .reviews-section .section-head h2.orange-heading {
   color: #ffffff !important;
 }
+
+/* Slightly enlarge the header logo and wordmark without increasing navbar height. */
+#siteHeader {
+  padding: 12px 0;
+}
+#siteHeader img.brand-mark {
+  height: 60px;
+}
+#siteHeader .brand {
+  font-size: 20px !important;
+}
+.mobile-menu-top img.brand-mark {
+  height: 41px;
+}
+.mobile-menu-top .brand {
+  font-size: 18px !important;
+}
