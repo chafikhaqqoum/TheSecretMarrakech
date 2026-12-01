@@ -923,3 +923,8 @@ a.btn[href*="contact.html"]:active,
   box-shadow: none !important;
   transform: translateY(-2px);
 }
+
+/* Keep the Home page Guest Reviews heading white against its dark green section. */
+.home-page .reviews-section .section-head h2.orange-heading {
+  color: #ffffff !important;
+}
