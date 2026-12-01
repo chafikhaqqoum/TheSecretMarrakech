@@ -896,13 +896,10 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 }
 
 
-/* Unified styling for contact, email and information-request CTAs. */
+/* Unified black-and-white styling for contact, email and information-request CTAs. */
 .btn-email,
-a.btn-primary[href*="contact.html"],
-.faq-cta a[href*="contact.html"],
-.guide-bottom-cta a[data-plan-trip-trigger],
-.article-cta a[href*="contact.html"],
-.get-in-touch a[href*="contact.html"] {
+a.btn[href*="contact.html"],
+.guide-bottom-cta a[data-plan-trip-trigger] {
   background: #000000 !important;
   color: #ffffff !important;
   border: 1px solid #000000 !important;
@@ -910,26 +907,18 @@ a.btn-primary[href*="contact.html"],
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
+/* Keep the same black-and-white colours on hover, focus and click; no colour inversion. */
 .btn-email:hover,
 .btn-email:focus-visible,
 .btn-email:active,
-a.btn-primary[href*="contact.html"]:hover,
-a.btn-primary[href*="contact.html"]:focus-visible,
-a.btn-primary[href*="contact.html"]:active,
-.faq-cta a[href*="contact.html"]:hover,
-.faq-cta a[href*="contact.html"]:focus-visible,
-.faq-cta a[href*="contact.html"]:active,
+a.btn[href*="contact.html"]:hover,
+a.btn[href*="contact.html"]:focus-visible,
+a.btn[href*="contact.html"]:active,
 .guide-bottom-cta a[data-plan-trip-trigger]:hover,
 .guide-bottom-cta a[data-plan-trip-trigger]:focus-visible,
-.guide-bottom-cta a[data-plan-trip-trigger]:active,
-.article-cta a[href*="contact.html"]:hover,
-.article-cta a[href*="contact.html"]:focus-visible,
-.article-cta a[href*="contact.html"]:active,
-.get-in-touch a[href*="contact.html"]:hover,
-.get-in-touch a[href*="contact.html"]:focus-visible,
-.get-in-touch a[href*="contact.html"]:active {
-  background: #ffffff !important;
-  color: #000000 !important;
+.guide-bottom-cta a[data-plan-trip-trigger]:active {
+  background: #000000 !important;
+  color: #ffffff !important;
   border-color: #000000 !important;
   box-shadow: none !important;
   transform: translateY(-2px);
