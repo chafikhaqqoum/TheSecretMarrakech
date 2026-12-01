@@ -283,6 +283,11 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 .footer-links a:hover {
   color: #FF7A54;
 }
+.footer-links a.footer-current-page {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
 .footer-contact p {
   font-size: 0.95rem;
   color: #cbd5e1;

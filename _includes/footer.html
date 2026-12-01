@@ -10,13 +10,13 @@
     <div class="footer-links">
       <h4>{% if page.url contains "/fr/" %}Navigation rapide{% else %}Quick Navigation{% endif %}</h4>
       <ul>
-        <li><a href="index.html">{% if page.url contains "/fr/" %}Accueil{% else %}Home{% endif %}</a></li>
-        <li><a href="about.html">{% if page.url contains "/fr/" %}À propos{% else %}About{% endif %}</a></li>
-        <li><a href="tours.html">{% if page.url contains "/fr/" %}Visites{% else %}Tours{% endif %}</a></li>
-        <li><a href="services.html">{% if page.url contains "/fr/" %}Services{% else %}Services{% endif %}</a></li>
-        <li><a href="marrakech-travel-guide.html">{% if page.url contains "/fr/" %}Guide{% else %}Guide{% endif %}</a></li>
-        <li><a href="FAQ.html">FAQ</a></li>
-        <li><a href="contact.html">{% if page.url contains "/fr/" %}Contact{% else %}Contact{% endif %}</a></li>
+        <li><a href="index.html"{% if page.url == "/" or page.url == "/index.html" or page.url == "/fr/" or page.url == "/fr/index.html" %} class="footer-current-page" aria-current="page"{% endif %}>{% if page.url contains "/fr/" %}Accueil{% else %}Home{% endif %}</a></li>
+        <li><a href="about.html"{% if page.url == "/about.html" or page.url == "/fr/about.html" %} class="footer-current-page" aria-current="page"{% endif %}>{% if page.url contains "/fr/" %}À propos{% else %}About{% endif %}</a></li>
+        <li><a href="tours.html"{% if page.url == "/tours.html" or page.url == "/fr/tours.html" %} class="footer-current-page" aria-current="page"{% endif %}>{% if page.url contains "/fr/" %}Visites{% else %}Tours{% endif %}</a></li>
+        <li><a href="services.html"{% if page.url == "/services.html" or page.url == "/fr/services.html" %} class="footer-current-page" aria-current="page"{% endif %}>{% if page.url contains "/fr/" %}Services{% else %}Services{% endif %}</a></li>
+        <li><a href="marrakech-travel-guide.html"{% if page.url contains "marrakech-travel-guide" or page.url contains "things-to-do-in-marrakech" or page.url contains "marrakech-medina-guide" or page.url contains "marrakech-souks-guide" or page.url contains "what-to-eat-in-marrakech" %} class="footer-current-page" aria-current="page"{% endif %}>{% if page.url contains "/fr/" %}Guide{% else %}Guide{% endif %}</a></li>
+        <li><a href="FAQ.html"{% if page.url == "/FAQ.html" or page.url == "/fr/FAQ.html" %} class="footer-current-page" aria-current="page"{% endif %}>FAQ</a></li>
+        <li><a href="contact.html"{% if page.url == "/contact.html" or page.url == "/fr/contact.html" %} class="footer-current-page" aria-current="page"{% endif %}>{% if page.url contains "/fr/" %}Contact{% else %}Contact{% endif %}</a></li>
       </ul>
     </div>
     <div class="footer-contact">
