@@ -896,18 +896,18 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 }
 
 
-/* Unified green-and-black styling for contact, email and information-request CTAs. */
+/* Unified pale-mint and black styling for contact, email and information-request CTAs. */
 .btn-email,
 a.btn[href*="contact.html"],
 .guide-bottom-cta a[data-plan-trip-trigger] {
-  background: var(--majorelle) !important;
+  background: var(--paper-2) !important;
   color: #000000 !important;
-  border: 1px solid var(--majorelle) !important;
+  border: 1px solid var(--paper-2) !important;
   box-shadow: none !important;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-/* Invert to black with the brand green text while hovered, focused or pressed. */
+/* Invert to black with pale-mint text while hovered, focused or pressed. */
 .btn-email:hover,
 .btn-email:focus-visible,
 .btn-email:active,
@@ -918,7 +918,7 @@ a.btn[href*="contact.html"]:active,
 .guide-bottom-cta a[data-plan-trip-trigger]:focus-visible,
 .guide-bottom-cta a[data-plan-trip-trigger]:active {
   background: #000000 !important;
-  color: var(--majorelle) !important;
+  color: var(--paper-2) !important;
   border-color: #000000 !important;
   box-shadow: none !important;
   transform: translateY(-2px);
@@ -944,4 +944,68 @@ a.btn[href*="contact.html"]:active,
 }
 .mobile-menu-top .brand {
   font-size: 18px !important;
+}
+
+
+/* Keep the active page orange while retaining its black underline. */
+.nav-links a.active-nav,
+.mobile-menu nav a.active-nav {
+  color: var(--saffron) !important;
+  text-decoration: underline;
+  text-decoration-color: #000000 !important;
+  text-underline-offset: 4px;
+}
+
+/* Make the mobile header fit narrow portrait screens and reserve the right side for the menu icon. */
+@media (max-width: 640px) {
+  #siteHeader nav.wrap {
+    gap: 10px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  #siteHeader .brand {
+    min-width: 0;
+    flex-shrink: 1;
+    font-size: 16px !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap;
+  }
+  #siteHeader img.brand-mark {
+    height: 44px;
+    margin-right: 7px;
+  }
+  #siteHeader .language-switch {
+    display: none !important;
+  }
+  #siteHeader .nav-toggle {
+    display: flex;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+    padding: 5px;
+    align-items: center;
+    justify-content: center;
+  }
+  #siteHeader .nav-toggle svg {
+    width: 27px;
+    height: 27px;
+  }
+  .mobile-menu-top .brand {
+    min-width: 0;
+    flex-shrink: 1;
+    font-size: 15px !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap;
+  }
+  .mobile-menu-top img.brand-mark {
+    height: 36px;
+    margin-right: 7px;
+  }
+  .mobile-menu-top {
+    gap: 10px;
+  }
+  .mobile-menu-close {
+    flex: 0 0 30px;
+  }
 }
