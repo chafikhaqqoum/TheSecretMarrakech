@@ -1010,3 +1010,9 @@ a.btn[href*="contact.html"]:active,
     flex: 0 0 30px;
   }
 }
+
+
+/* Homepage: balance the six featured tours and activities in a three-column grid. */
+@media (min-width: 601px) {
+  #tours .tours-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
