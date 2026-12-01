@@ -902,7 +902,7 @@ a.btn[href*="contact.html"],
 .guide-bottom-cta a[data-plan-trip-trigger] {
   background: var(--paper-2) !important;
   color: #000000 !important;
-  border: 1px solid var(--paper-2) !important;
+  border: 1px solid rgba(0, 0, 0, 0.28) !important;
   box-shadow: none !important;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
@@ -992,15 +992,11 @@ a.btn[href*="contact.html"]:active,
     height: 27px;
   }
   .mobile-menu-top .brand {
-    min-width: 0;
-    flex-shrink: 1;
-    font-size: 15px !important;
-    letter-spacing: 0.08em !important;
+    font-size: 18px !important;
     white-space: nowrap;
   }
   .mobile-menu-top img.brand-mark {
-    height: 36px;
-    margin-right: 7px;
+    height: 41px;
   }
   .mobile-menu-top {
     gap: 10px;
