@@ -1027,3 +1027,90 @@ a.btn[href*="contact.html"]:active,
 
 /* Contact page: use the full content width after removing the sidebar. */
 .contact-page .wrap{grid-template-columns:1fr}
+
+
+/* Compact desktop layout for expanded guided-tour details:
+   keep pricing and booking actions closer to the itinerary information. */
+@media (min-width: 821px) {
+  .experience-group[data-experience-group="tours"] .tour-detail {
+    padding: 36px 0;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-detail-grid {
+    gap: 44px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-slider {
+    height: 440px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-detail-body .eyebrow {
+    margin-bottom: 7px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-detail-body h2 {
+    font-size: clamp(25px, 2.8vw, 33px);
+    line-height: 1.12;
+    margin-bottom: 7px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-detail-body .tour-meta-row {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-detail-body > p.desc {
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-highlights {
+    margin-bottom: 14px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-highlights li {
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-facts {
+    column-gap: 24px;
+    row-gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-facts div b {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-facts div span {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-facts .tour-fact-copy {
+    gap: 2px;
+  }
+
+  .experience-group[data-experience-group="tours"] .pricing-table {
+    padding: 3px 16px;
+    margin-bottom: 14px;
+  }
+
+  .experience-group[data-experience-group="tours"] .price-row {
+    padding: 8px 0;
+    font-size: 13.5px;
+    gap: 14px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-detail-ctas {
+    gap: 10px;
+  }
+
+  .experience-group[data-experience-group="tours"] .tour-detail-ctas .btn {
+    padding: 12px 20px;
+  }
+}
