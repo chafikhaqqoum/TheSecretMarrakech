@@ -291,7 +291,6 @@ if (bookingModal) {
     document.body.style.overflow = '';
   }
 
-  const bookingOption = document.getElementById('bk-option');
   document.querySelectorAll('.book-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       openBookingModal(btn.getAttribute('data-tour'), btn.getAttribute('data-intent'));
