@@ -674,16 +674,14 @@
     <div class="booking-fields-book">
       <div class="form-group">
         <label for="bk-option">Choisissez le format de votre visite</label>
-        <select id="bk-option" name="option" aria-describedby="bk-option-help">
+        <select id="bk-option" name="option">
           <option value="Public">Visite en petit groupe</option>
           <option value="Private">Visite privée — rien que votre groupe</option>
         </select>
-        <p class="booking-field-help" id="bk-option-help">Rejoignez un petit groupe ou réservez une visite privée pour votre groupe.</p>
       </div>
       <div class="form-group">
         <label for="bk-guests">Nombre total de participants</label>
-        <input type="number" id="bk-guests" name="guests" min="1" value="2" aria-describedby="bk-guests-help" required>
-        <p class="booking-field-help" id="bk-guests-help">Indiquez le nombre total de participants, vous compris.</p>
+        <input type="number" id="bk-guests" name="guests" min="1" value="2" required>
       </div>
       <div class="form-group">
         <label for="bk-date">Date souhaitée</label>
