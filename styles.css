@@ -1016,3 +1016,10 @@ a.btn[href*="contact.html"]:active,
 @media (min-width: 601px) {
   #tours .tours-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+
+/* Keep the homepage closing contact prompt focused on its two direct actions. */
+.home-page .contact .wrap{grid-template-columns:1fr}
+.home-page .contact-left{max-width:760px;margin:0 auto;text-align:center}
+.home-page .contact p.lead{max-width:620px;margin-left:auto;margin-right:auto}
+.home-page .contact-cta{justify-content:center}
