@@ -1141,3 +1141,11 @@ a.btn[href*="contact.html"]:active,
   max-width: 760px;
   margin: 14px auto 0;
 }
+
+
+/* Keep the final "Never See." phrase together on one line on desktop. */
+@media (min-width: 641px) {
+  .hero h1 .hero-line:last-child {
+    white-space: nowrap;
+  }
+}
