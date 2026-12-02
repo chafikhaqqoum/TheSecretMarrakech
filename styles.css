@@ -1143,9 +1143,25 @@ a.btn[href*="contact.html"]:active,
 }
 
 
-/* Keep the final "Never See." phrase together on one line on desktop. */
+/* Give the desktop homepage hero its five deliberate headline lines. */
 @media (min-width: 641px) {
+  .hero h1 .hero-line {
+    display: block;
+  }
   .hero h1 .hero-line:last-child {
     white-space: nowrap;
   }
+}
+
+
+/* Make review-platform references in detailed tour cards clearly clickable. */
+.tour-detail-body .tour-meta-row a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.tour-detail-body .tour-meta-row a:hover {
+  color: var(--coral);
 }
