@@ -1116,6 +1116,11 @@ a.btn[href*="contact.html"]:active,
 }
 
 
+/* Match the Guide introduction paragraph spacing to the Contact page banner. */
+.guide-hero p {
+  margin: 20px auto 0;
+}
+
 /* Keep the eyebrow and main heading in every inner-page introduction
    consistent with the Contact page banner. The Home hero remains distinctive. */
 .page-banner .eyebrow,
