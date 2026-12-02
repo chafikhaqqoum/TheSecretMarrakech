@@ -178,6 +178,7 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 .booking-modal h3{font-size:21px;padding-right:26px;margin-bottom:2px}
 .booking-tour-name{display:block;color:var(--coral);font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:20px}
 .booking-fields-book{display:flex;flex-direction:column;gap:16px}
+#bookingModal #bk-option{min-height:56px;padding-top:14px;padding-bottom:14px}
 .booking-modal[data-intent="info"] .booking-fields-book{display:none}
 .booking-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .booking-actions .btn{width:100%;justify-content:center}

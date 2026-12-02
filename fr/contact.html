@@ -92,8 +92,8 @@
   <div class="wrap">
     <div class="contact-left reveal">
       <span class="eyebrow">Contactez-nous</span>
-      <h2>Remplissez le formulaire ci-dessous pour m’envoyer un e-mail. Pour une réponse plus rapide, contactez-moi sur WhatsApp.</h2>
-      <p class="lead">Envoyez-moi vos dates et ce que vous souhaitez découvrir : je vous proposerai un programme personnalisé dans les prochaines heures.</p>
+      <h2>Envoyez-moi un message pour préparer votre séjour à Marrakech.</h2>
+      <p class="lead">Dites-moi ce que vous aimeriez découvrir. Indiquez au moins une adresse e-mail ou un numéro de téléphone / WhatsApp pour que je puisse vous répondre.</p>
 
       <form id="contactForm" class="contact-form">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -102,12 +102,12 @@
           <input type="text" id="cf-name" name="name" required>
         </div>
         <div class="form-group">
-          <label for="cf-phone">Téléphone</label>
-          <input type="tel" id="cf-phone" name="phone" inputmode="tel" autocomplete="tel" pattern="\+?[0-9]{7,15}" maxlength="16" title="Use 7–15 digits, with an optional + at the beginning and no spaces." required>
+          <label for="cf-phone">Téléphone / WhatsApp <span>(facultatif)</span></label>
+          <input type="tel" id="cf-phone" name="phone" inputmode="tel" autocomplete="tel" pattern="\+?[0-9]{7,15}" maxlength="16" title="Saisissez 7 à 15 chiffres, avec un + facultatif au début et sans espaces.">
         </div>
         <div class="form-group">
-          <label for="cf-email">E-mail</label>
-          <input type="email" id="cf-email" name="email" required>
+          <label for="cf-email">E-mail <span>(facultatif)</span></label>
+          <input type="email" id="cf-email" name="email">
         </div>
         <div class="form-group">
           <label for="cf-message">Message</label>
@@ -116,7 +116,7 @@
         <div class="form-submit-row">
           <button type="submit" class="btn btn-email" id="cf-submit">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M4 6l8 7 8-7"/></svg>
-            Envoyer un e-mail
+            Envoyer le message
           </button>
           <div class="form-status" id="cf-status"></div>
           <a href="https://wa.me/212628921377" class="btn btn-primary" id="cf-whatsapp-btn">
