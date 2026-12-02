@@ -292,17 +292,6 @@ if (bookingModal) {
   }
 
   const bookingOption = document.getElementById('bk-option');
-  const guestsHelp = document.getElementById('bk-guests-help');
-  if (bookingOption && guestsHelp) {
-    function updateBookingOptionHelp() {
-      guestsHelp.textContent = bookingOption.value === 'Private'
-        ? (isFrenchPage ? 'Indiquez le nombre de participants de votre groupe privé. Le prix total dépend de la visite choisie et de la taille du groupe.' : 'Enter everyone in your private group. The total price depends on the selected tour and group size.')
-        : (isFrenchPage ? 'Indiquez le nombre de personnes. Vous rejoindrez un petit groupe avec d’autres voyageurs.' : 'Enter the number of people in your party. You will join a small group with other guests.');
-    }
-    bookingOption.addEventListener('change', updateBookingOptionHelp);
-    updateBookingOptionHelp();
-  }
-
   document.querySelectorAll('.book-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       openBookingModal(btn.getAttribute('data-tour'), btn.getAttribute('data-intent'));
@@ -405,32 +394,28 @@ if (contactForm) {
       messageField.value = isFrenchPage ? `Je souhaite obtenir un devis pour : ${requestedTour}. Pourriez-vous m’envoyer plus de détails ?` : `I'm interested in a quote for: ${requestedTour}. Please send me more details.`;
     }
   }
-  function validateContactForm() {
+  function validateContactForm(requireReplyContact = true) {
     const status = document.getElementById('cf-status');
-    const required = [
-      [document.getElementById('cf-name'), 'your name'],
-      [document.getElementById('cf-phone'), 'your phone number'],
-      [document.getElementById('cf-email'), 'your email'],
-      [document.getElementById('cf-message'), 'a message'],
-    ];
-    for (const [el, label] of required) {
+    const nameEl = document.getElementById('cf-name'), messageEl = document.getElementById('cf-message');
+    const phoneEl = document.getElementById('cf-phone'), emailEl = document.getElementById('cf-email');
+    for (const [el, label] of [[nameEl, 'your name'], [messageEl, 'a message']]) {
       if (!el.value.trim()) {
-        if (status) { status.textContent = `Please fill in ${label}.`; status.classList.remove('success'); status.classList.add('error'); }
-        el.focus();
-        return false;
+        if (status) { status.textContent = isFrenchPage ? (label === 'your name' ? 'Veuillez saisir votre nom.' : 'Veuillez saisir votre message.') : `Please fill in ${label}.`; status.classList.remove('success'); status.classList.add('error'); }
+        el.focus(); return false;
       }
     }
-    const phoneEl = document.getElementById('cf-phone');
-    if (!/^\+?[0-9]{7,15}$/.test(phoneEl.value.trim())) {
-      if (status) { status.textContent = 'Please enter a valid phone number using 7–15 digits, with an optional + at the beginning and no spaces.'; status.classList.remove('success'); status.classList.add('error'); }
-      phoneEl.focus();
-      return false;
+    const phone = phoneEl.value.trim(), email = emailEl.value.trim();
+    if (phone && !/^\+?[0-9]{7,15}$/.test(phone)) {
+      if (status) { status.textContent = isFrenchPage ? 'Veuillez saisir un numéro valide de 7 à 15 chiffres, avec un + facultatif au début et sans espaces.' : 'Please enter a valid phone number using 7–15 digits, with an optional + at the beginning and no spaces.'; status.classList.remove('success'); status.classList.add('error'); }
+      phoneEl.focus(); return false;
     }
-    const emailEl = document.getElementById('cf-email');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
-      if (status) { status.textContent = 'Please enter a valid email address.'; status.classList.remove('success'); status.classList.add('error'); }
-      emailEl.focus();
-      return false;
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (status) { status.textContent = isFrenchPage ? 'Veuillez saisir une adresse e-mail valide.' : 'Please enter a valid email address.'; status.classList.remove('success'); status.classList.add('error'); }
+      emailEl.focus(); return false;
+    }
+    if (requireReplyContact && !phone && !email) {
+      if (status) { status.textContent = isFrenchPage ? 'Indiquez au moins une adresse e-mail ou un numéro de téléphone / WhatsApp.' : 'Please provide either an email address or a phone / WhatsApp number so I can reply.'; status.classList.remove('success'); status.classList.add('error'); }
+      emailEl.focus(); return false;
     }
     const honey = contactForm.querySelector('[name="_honey"]');
     if (honey && honey.value) return false;
@@ -442,12 +427,13 @@ if (contactForm) {
     const phone = document.getElementById('cf-phone').value;
     const email = document.getElementById('cf-email').value;
     const message = document.getElementById('cf-message').value;
-    return isFrenchPage ? `Bonjour, je m’appelle ${name}.\nTéléphone : ${phone}\nE-mail : ${email}\n\n${message}` : `Hi! My name is ${name}.\nPhone: ${phone}\nEmail: ${email}\n\n${message}`;
+    const contactLines = isFrenchPage ? [`Bonjour, je m’appelle ${name}.`, phone ? `Téléphone : ${phone}` : '', email ? `E-mail : ${email}` : '', '', message] : [`Hi! My name is ${name}.`, phone ? `Phone: ${phone}` : '', email ? `Email: ${email}` : '', '', message];
+    return contactLines.join('\n');
   }
 
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!validateContactForm()) return;
+    if (!validateContactForm(true)) return;
     const name = document.getElementById('cf-name').value.trim();
     const email = document.getElementById('cf-email').value.trim();
     const subject = isFrenchPage ? 'Demande de renseignements — The Secret Marrakech (de la part de ' + name + ')' : 'Tour inquiry - The Secret Marrakech (from ' + name + ')';
@@ -462,7 +448,7 @@ if (contactForm) {
   });
 
   document.getElementById('cf-whatsapp-btn').addEventListener('click', (e) => {
-    if (!validateContactForm()) { e.preventDefault(); return; }
+    if (!validateContactForm(false)) { e.preventDefault(); return; }
     const text = buildContactMessage();
     e.currentTarget.href = 'https://wa.me/212628921377?text=' + encodeURIComponent(text);
   });
