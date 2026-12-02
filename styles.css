@@ -581,8 +581,10 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 
 
 /* Homepage hero: keep the headline to five deliberate lines on small screens. */
+.hero h1 .hero-line{display:block}
 @media(max-width:640px){
   .hero h1 .hero-line{display:block}
+  .hero h1 .hero-marrakech{display:inline}
 }
 
 
