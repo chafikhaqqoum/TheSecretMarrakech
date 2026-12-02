@@ -298,6 +298,10 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
   color: #cbd5e1;
   font-weight: 400;
 }
+.footer-contact p.footer-contact-highlight strong {
+  color: #ffffff;
+  font-weight: 700;
+}
 .footer-contact a {
   color: #ffffff;
   text-decoration: none;
