@@ -1150,13 +1150,18 @@ a.btn[href*="contact.html"]:active,
 }
 
 
-/* Give the desktop homepage hero its five deliberate headline lines. */
-@media (min-width: 641px) {
-  .hero h1 .hero-line {
-    display: block;
-  }
-  .hero h1 .hero-line:last-child {
-    white-space: nowrap;
+/* Keep the homepage hero headline to three intentional, unwrapped lines. */
+.hero h1 {
+  max-width: none;
+  font-size: clamp(40px, 6.2vw, 82px);
+}
+.hero h1 .hero-line {
+  display: block;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: clamp(30px, 8.4vw, 42px);
   }
 }
 
