@@ -1181,6 +1181,6 @@ a.btn[href*="contact.html"]:active,
 /* Homepage hero: shift the desktop background image slightly downward to keep guests' heads visible. */
 @media (min-width: 821px) {
   .hero-bg img {
-    object-position: center 38%;
+    object-position: center top;
   }
 }
