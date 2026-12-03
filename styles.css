@@ -1184,3 +1184,10 @@ a.btn[href*="contact.html"]:active,
     object-position: center top;
   }
 }
+
+/* Lower the homepage hero copy slightly on desktop without changing the image framing or mobile layout. */
+@media (min-width: 821px) {
+  .hero-inner {
+    transform: translateY(18px);
+  }
+}
