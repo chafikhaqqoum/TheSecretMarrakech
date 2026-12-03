@@ -1177,3 +1177,10 @@ a.btn[href*="contact.html"]:active,
 .tour-detail-body .tour-meta-row a:hover {
   color: var(--coral);
 }
+
+/* Homepage hero: reveal more of the guests' heads in the desktop background photo. */
+@media (min-width: 821px) {
+  .home-page .hero-bg img {
+    object-position: center 38%;
+  }
+}
