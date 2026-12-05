@@ -1222,7 +1222,7 @@ a.btn[href*="contact.html"]:active,
     transition: background-color 0.28s ease, border-color 0.28s ease;
   }
   #siteHeader.menu-open {
-    background: #EDE7F6;
+    background: #AF8FE9;
     border-bottom-color: rgba(255,255,255,0.14);
   }
   #siteHeader .brand,
