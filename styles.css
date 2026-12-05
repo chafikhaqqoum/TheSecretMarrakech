@@ -1211,3 +1211,55 @@ a.btn[href*="contact.html"]:active,
     border-radius: 6px;
   }
 }
+
+
+/* Mobile header experiment: Andovar-inspired purple bar and morphing header menu icon. */
+@media (max-width: 1140px) {
+  #siteHeader {
+    z-index: 210;
+    background: #39245B;
+    border-bottom-color: rgba(255,255,255,0.14);
+    transition: background-color 0.28s ease;
+  }
+  #siteHeader .brand,
+  #siteHeader .brand span {
+    color: var(--saffron);
+  }
+  #siteHeader .nav-toggle {
+    color: #FFFFFF;
+    position: relative;
+    z-index: 1;
+  }
+  #siteHeader .nav-toggle svg {
+    overflow: visible;
+  }
+  #siteHeader .nav-toggle svg path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.18s ease, stroke 0.25s ease;
+  }
+  #siteHeader .nav-toggle[aria-expanded="true"] {
+    color: var(--saffron);
+  }
+  #siteHeader .nav-toggle[aria-expanded="true"] svg path:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+  #siteHeader .nav-toggle[aria-expanded="true"] svg path:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.25);
+  }
+  #siteHeader .nav-toggle[aria-expanded="true"] svg path:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+  .mobile-menu-top {
+    display: none;
+  }
+  .mobile-menu {
+    padding-top: 88px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #siteHeader .nav-toggle svg path {
+    transition: none;
+  }
+}
