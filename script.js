@@ -97,7 +97,13 @@ function closeMobileMenu(){
   document.body.style.overflow = '';
 }
 
-navToggle.addEventListener('click', openMobileMenu);
+navToggle.addEventListener('click', () => {
+  if (navToggle.getAttribute('aria-expanded') === 'true') {
+    closeMobileMenu();
+  } else {
+    openMobileMenu();
+  }
+});
 mobileMenuClose.addEventListener('click', closeMobileMenu);
 mobileOverlay.addEventListener('click', closeMobileMenu);
 mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
