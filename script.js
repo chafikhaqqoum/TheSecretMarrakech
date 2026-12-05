@@ -79,6 +79,12 @@ const mobileMenu = document.getElementById('mobileMenu');
 const mobileOverlay = document.getElementById('mobileOverlay');
 const mobileMenuClose = document.getElementById('mobileMenuClose');
 
+// Use three animated strokes so the drawer's close control morphs from a
+// hamburger into an X as the menu opens, then reverses when it closes.
+if (mobileMenuClose) {
+  mobileMenuClose.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>';
+}
+
 function openMobileMenu(){
   mobileMenu.classList.add('open');
   mobileOverlay.classList.add('open');
