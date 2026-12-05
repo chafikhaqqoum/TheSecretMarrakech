@@ -773,14 +773,14 @@ img.brand-mark{height:56px;width:auto;aspect-ratio:1/1;border-radius:50%;object-
 }
 
 .tour-picker-section:not(.activities-section) .guided-tours-carousel .tour-photo {
-  height: 300px;
+  height: 320px;
 }
 .activities-section .activity-card .tour-photo {
   height: 248px;
 }
 @media(max-width:640px) {
   .tour-picker-section:not(.activities-section) .guided-tours-carousel .tour-photo {
-    height: 300px;
+    height: 320px;
   }
   .activities-section .activity-card .tour-photo {
     height: 236px;
