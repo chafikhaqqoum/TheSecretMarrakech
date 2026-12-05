@@ -1213,7 +1213,7 @@ a.btn[href*="contact.html"]:active,
 }
 
 
-/* Andovar-inspired mobile header: purple only while the menu is open. */
+/* Keep the mobile header white when the menu is open or closed. */
 @media (max-width: 1140px) {
   #siteHeader {
     z-index: 210;
@@ -1222,8 +1222,8 @@ a.btn[href*="contact.html"]:active,
     transition: background-color 0.28s ease, border-color 0.28s ease;
   }
   #siteHeader.menu-open {
-    background: #AF8FE9;
-    border-bottom-color: rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.97);
+    border-bottom-color: var(--line);
   }
   #siteHeader .brand,
   #siteHeader .brand span {
