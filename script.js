@@ -84,6 +84,7 @@ function openMobileMenu(){
   mobileOverlay.classList.add('open');
   navToggle.setAttribute('aria-expanded', 'true');
   navToggle.setAttribute('aria-label', navToggle.dataset.closeLabel);
+  document.getElementById('siteHeader').classList.add('menu-open');
   document.body.style.overflow = 'hidden';
 }
 
@@ -92,6 +93,7 @@ function closeMobileMenu(){
   mobileOverlay.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
   navToggle.setAttribute('aria-label', navToggle.dataset.openLabel);
+  document.getElementById('siteHeader').classList.remove('menu-open');
   document.body.style.overflow = '';
 }
 
