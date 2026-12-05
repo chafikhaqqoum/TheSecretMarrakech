@@ -1191,3 +1191,23 @@ a.btn[href*="contact.html"]:active,
     transform: translateY(18px);
   }
 }
+
+
+/* Mobile: remove the pale scrollbar track while retaining a visible black scroll thumb. */
+@media (max-width: 820px) {
+  html {
+    scrollbar-color: #000000 transparent;
+    scrollbar-width: thin;
+  }
+  html::-webkit-scrollbar {
+    width: 6px;
+    background: transparent;
+  }
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: #000000;
+    border-radius: 6px;
+  }
+}
