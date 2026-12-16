@@ -1319,6 +1319,7 @@ a.btn[href*="contact.html"]:active,
 
 /* About page: enlarge the founder photo gallery while keeping story paragraphs readable. */
 .about-page .founder-photos {
+  display: block;
   width: min(100%, 1000px);
   margin: 0 auto 32px;
 }
