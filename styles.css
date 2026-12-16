@@ -1319,19 +1319,14 @@ a.btn[href*="contact.html"]:active,
 
 /* About page: enlarge the founder photo gallery while keeping story paragraphs readable. */
 .about-page .founder-photos {
-  width: min(900px, calc(100vw - 48px));
-  max-width: 900px;
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: 24px;
+  width: min(100%, 1000px);
+  margin: 0 auto 32px;
 }
-@media (max-width: 520px) {
-  .about-page .founder-photos {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .about-page .founder-photos img {
-    aspect-ratio: 16 / 10;
-  }
+.about-page .founder-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+  object-fit: contain;
+  border-radius: var(--radius);
 }
