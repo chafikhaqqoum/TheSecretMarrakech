@@ -1331,3 +1331,21 @@ a.btn[href*="contact.html"]:active,
   object-fit: contain;
   border-radius: var(--radius);
 }
+
+
+/* Homepage tour and activity cards share a consistent height and image size. */
+@media (min-width: 601px) {
+  .tours-grid { grid-auto-rows: 1fr; }
+}
+.tours-grid > .tour-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.tours-grid > .tour-card .tour-photo { height: 260px; flex-shrink: 0; }
+.tours-grid > .tour-card .tour-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.tours-grid > .tour-card .tour-foot { margin-top: auto; }
