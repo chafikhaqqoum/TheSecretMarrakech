@@ -1278,7 +1278,7 @@ a.btn[href*="contact.html"]:active,
 }
 
 
-/* Home mobile hero: balance the side gutters and centre the headline and supporting copy. */
+/* Home mobile hero: restore the left-aligned headline and supporting copy. */
 @media (max-width: 640px) {
   .home-page .hero-inner {
     width: 100%;
@@ -1286,21 +1286,21 @@ a.btn[href*="contact.html"]:active,
     box-sizing: border-box;
     padding-left: 20px;
     padding-right: 20px;
-    text-align: center;
+    text-align: left;
   }
   .home-page .hero h1 {
     max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
   }
   .home-page .hero h1 .hero-line {
     white-space: normal;
   }
   .home-page .hero p.sub {
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
   }
 }
 
