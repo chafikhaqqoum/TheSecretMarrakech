@@ -1349,3 +1349,35 @@ a.btn[href*="contact.html"]:active,
   flex-direction: column;
 }
 .tours-grid > .tour-card .tour-foot { margin-top: auto; }
+
+/* Keep every tour and activity snapshot card the same overall height
+   across the Home and Tours pages, while preserving the existing image sizes. */
+.home-page #tours .tours-grid {
+  align-items: stretch;
+}
+.home-page #tours .tours-grid > .tour-card .tour-body {
+  box-sizing: border-box;
+  min-height: 300px;
+}
+
+.tour-picker-section:not(.activities-section) .guided-tours-carousel .tours-grid,
+.activities-section .activities-grid {
+  align-items: stretch;
+}
+.tour-picker-section:not(.activities-section) .guided-tours-carousel .tour-card .tour-body {
+  box-sizing: border-box;
+  min-height: 260px;
+}
+.activities-section .activities-grid .activity-card .tour-body {
+  box-sizing: border-box;
+  min-height: 332px;
+}
+
+@media (max-width: 640px) {
+  .home-page #tours .tours-grid > .tour-card .tour-body {
+    min-height: 310px;
+  }
+  .activities-section .activities-grid .activity-card .tour-body {
+    min-height: 344px;
+  }
+}
