@@ -82,14 +82,23 @@
   border-radius: 12px;
   overflow: hidden;
 }
-.meeting-point-link {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-style: dotted;
+.tour-facts .tour-fact-copy a.meeting-point-link {
+  color: var(--majorelle-deep);
+  text-decoration: underline !important;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: currentColor;
   text-underline-offset: 3px;
+  font-weight: 500;
 }
-.meeting-point-link:hover {
-  color: var(--majorelle);
+.tour-facts .tour-fact-copy a.meeting-point-link:hover {
+  color: var(--coral);
+  text-decoration-thickness: 2px;
+}
+.tour-facts .tour-fact-copy a.meeting-point-link:focus-visible {
+  outline: 2px solid var(--majorelle);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 .map-container iframe {
   width: 100%;
