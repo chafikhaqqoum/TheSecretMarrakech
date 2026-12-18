@@ -310,7 +310,8 @@
           <div class="price-row"><span>Chaque personne supplémentaire (visite privée)</span><b>+30 € / personne</b></div>
         </div>
         <div class="tour-detail-ctas">
-          <a class="btn btn-primary" href="contact.html#contactForm">Demander des renseignements</a>
+          <button type="button" class="btn btn-primary book-btn" data-tour="Explorez Marrakech à vélo" data-intent="book">Réserver</button>
+          <a class="btn btn-email" href="contact.html?tour=Explorez%20Marrakech%20%C3%A0%20v%C3%A9lo#contactForm">Demander des renseignements</a>
         </div>
       </div>
     </div>
@@ -671,26 +672,26 @@
   </div>
 </section>
 
-<div class="booking-overlay" id="bookingOverlay"></div>
-<div class="booking-modal" id="bookingModal" data-intent="book" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
-  <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
+<div class="booking-overlay" id="bookingOverlay" aria-hidden="true"></div>
+<div class="booking-modal" id="bookingModal" data-intent="book" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bookingTitle">
+  <button type="button" class="booking-modal-close" id="bookingModalClose" aria-label="Fermer">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
   <h3 id="bookingTitle">Réservez votre visite</h3>
-  <span class="booking-tour-name" id="bookingTourNom">Nom de la visite</span>
+  <span class="booking-tour-name" id="bookingTourName">Nom de la visite</span>
 
   <form id="bookingForm" class="contact-form" style="margin-top:0;">
     <div class="form-group">
       <label for="bk-name">Nom</label>
-      <input type="text" id="bk-name" name="name" required>
+      <input type="text" id="bk-name" name="name" autocomplete="name" required>
     </div>
     <div class="form-group">
-      <label for="bk-phone">Téléphone</label>
-      <input type="tel" id="bk-phone" name="phone" required>
+      <label for="bk-phone">Téléphone / WhatsApp <span>(facultatif)</span></label>
+      <input type="tel" id="bk-phone" name="phone" inputmode="tel" autocomplete="tel" pattern="\+?[0-9]{7,15}" maxlength="16" title="Saisissez 7 à 15 chiffres, avec un + facultatif au début et sans espaces.">
     </div>
     <div class="form-group">
-      <label for="bk-email">E-mail</label>
-      <input type="email" id="bk-email" name="email" required>
+      <label for="bk-email">E-mail <span>(facultatif)</span></label>
+      <input type="email" id="bk-email" name="email" autocomplete="email">
     </div>
     <div class="booking-fields-book">
       <div class="form-group">
@@ -710,21 +711,21 @@
       </div>
     </div>
     <div class="form-group">
-      <label for="bk-message">Message <span id="bkMessageOptional">(optional)</span></label>
-      <textarea id="bk-message" name="message" placeholder="Anything else I should know?"></textarea>
+      <label for="bk-message">Message <span id="bkMessageOptional">(facultatif)</span></label>
+      <textarea id="bk-message" name="message" placeholder="Une précision à nous communiquer ?"></textarea>
     </div>
     <div class="booking-actions">
       <button type="button" class="btn btn-whatsapp" id="bkSendWhatsApp">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.47 14.38c-.28-.14-1.64-.81-1.9-.9-.25-.1-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.4-1.66-1.56-1.94-.16-.28-.02-.43.12-.57.13-.14.28-.32.42-.48.14-.16.18-.28.28-.46.1-.18.05-.35-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47l-.53-.01c-.18 0-.46.07-.7.35-.24.28-.92.9-.92 2.19s.94 2.54 1.07 2.71c.13.18 1.85 2.82 4.48 3.95.63.27 1.12.43 1.5.55.63.2 1.2.17 1.65.1.5-.07 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z" fill="currentColor"/></svg>
         Envoyer un message sur WhatsApp
       </button>
-      <button type="button" class="btn btn-email" id="bkSendE-mail">
+      <button type="button" class="btn btn-email" id="bkSendEmail">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M4 6l8 7 8-7" fill="none"/></svg>
         Envoyer par e-mail
       </button>
     </div>
     <p class="booking-note" id="bookingNote">Indiquez vos dates ici, puis confirmez directement avec Chafik sur WhatsApp ou par e-mail. Aucun paiement automatique ne sera effectué.</p>
-    <div class="form-status" id="bkStatus"></div>
+    <div class="form-status" id="bkStatus" role="status" aria-live="polite" aria-atomic="true"></div>
   </form>
 </div>
 
