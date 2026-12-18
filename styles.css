@@ -82,6 +82,15 @@
   border-radius: 12px;
   overflow: hidden;
 }
+.meeting-point-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+.meeting-point-link:hover {
+  color: var(--majorelle);
+}
 .map-container iframe {
   width: 100%;
   height: 350px;
