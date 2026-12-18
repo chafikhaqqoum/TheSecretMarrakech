@@ -260,18 +260,14 @@ const bookingTourName = document.getElementById('bookingTourName');
 const bookingNote = document.getElementById('bookingNote');
 const bkMessageOptional = document.getElementById('bkMessageOptional');
 const bookingForm = document.getElementById('bookingForm');
+let lastBookingTrigger = null;
 
-if (bookingModal) {
+if (bookingModal && bookingOverlay && bookingModalClose && bookingForm) {
   function openBookingModal(tourName, intent) {
     const dateInput = document.getElementById('bk-date');
     if (dateInput) {
       const today = new Date();
-      const localToday = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, '0'),
-        String(today.getDate()).padStart(2, '0')
-      ].join('-');
-      dateInput.min = localToday;
+      dateInput.min = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
     }
     bookingModal.setAttribute('data-intent', intent);
     bookingTourName.textContent = tourName;
@@ -292,102 +288,127 @@ if (bookingModal) {
     }
     bookingOverlay.classList.add('open');
     bookingModal.classList.add('open');
+    bookingModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    document.getElementById('bk-name').focus();
   }
 
   function closeBookingModal() {
     bookingOverlay.classList.remove('open');
     bookingModal.classList.remove('open');
+    bookingModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastBookingTrigger) lastBookingTrigger.focus();
   }
 
   document.querySelectorAll('.book-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      lastBookingTrigger = btn;
       openBookingModal(btn.getAttribute('data-tour'), btn.getAttribute('data-intent'));
     });
   });
 
   bookingModalClose.addEventListener('click', closeBookingModal);
   bookingOverlay.addEventListener('click', closeBookingModal);
+  document.addEventListener('keydown', event => {
+    if (!bookingModal.classList.contains('open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeBookingModal();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...bookingModal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   function buildBookingMessage() {
     const intent = bookingModal.getAttribute('data-intent');
     const tourName = bookingTourName.textContent;
-    const name = document.getElementById('bk-name').value;
-    const phone = document.getElementById('bk-phone').value;
-    const email = document.getElementById('bk-email').value;
+    const name = document.getElementById('bk-name').value.trim();
+    const phone = document.getElementById('bk-phone').value.trim();
+    const email = document.getElementById('bk-email').value.trim();
     const option = document.getElementById('bk-option').value;
     const guests = document.getElementById('bk-guests').value;
     const date = document.getElementById('bk-date').value;
-    const message = document.getElementById('bk-message').value;
+    const message = document.getElementById('bk-message').value.trim();
     const lines = [
-      `${isFrenchPage ? 'Nom' : 'Name'} : ${name}`,
-      `${isFrenchPage ? 'Téléphone' : 'Phone'} : ${phone}`,
-      `${isFrenchPage ? 'E-mail' : 'Email'} : ${email}`
-    ];
+      (isFrenchPage ? 'Nom : ' : 'Name: ') + name,
+      phone ? (isFrenchPage ? 'Téléphone : ' : 'Phone: ') + phone : '',
+      email ? (isFrenchPage ? 'E-mail : ' : 'Email: ') + email : ''
+    ].filter(Boolean);
     if (intent === 'book') {
-      lines.push(`\n${isFrenchPage ? 'Bonjour ! Je souhaite réserver' : "Hi! I'd like to book"} : ${tourName}`);
-      lines.push(`${isFrenchPage ? 'Format de visite' : 'Tour format'} : ${option === 'Private' ? (isFrenchPage ? 'Visite privée' : 'Private tour') : (isFrenchPage ? 'Petit groupe partagé avec d’autres voyageurs' : 'Public small-group — shared with other guests')}`);
-      if (guests) lines.push(`${isFrenchPage ? 'Nombre de participants' : 'Total guests'} : ${guests}`);
-      if (date) lines.push(`${isFrenchPage ? 'Date souhaitée' : 'Date'} : ${date}`);
+      lines.push('\n' + (isFrenchPage ? 'Bonjour ! Je souhaite réserver : ' : "Hi! I'd like to book: ") + tourName);
+      lines.push((isFrenchPage ? 'Format de visite : ' : 'Tour format: ') + (option === 'Private' ? (isFrenchPage ? 'Visite privée' : 'Private tour') : (isFrenchPage ? 'Petit groupe partagé avec d’autres voyageurs' : 'Public small-group — shared with other guests')));
+      if (guests) lines.push((isFrenchPage ? 'Nombre de participants : ' : 'Total guests: ') + guests);
+      if (date) lines.push((isFrenchPage ? 'Date souhaitée : ' : 'Date: ') + date);
     } else {
-      lines.push(`\n${isFrenchPage ? 'Bonjour ! J’aimerais des renseignements sur' : 'Hi! I have a question about'} : ${tourName}`);
-      if (guests && guests !== '2') lines.push(`${isFrenchPage ? 'Participants' : 'Guests'} : ${guests}`);
-      if (date) lines.push(`${isFrenchPage ? 'Date souhaitée' : 'Preferred date'} : ${date}`);
+      lines.push('\n' + (isFrenchPage ? 'Bonjour ! J’aimerais des renseignements sur : ' : 'Hi! I have a question about: ') + tourName);
+      if (guests && guests !== '2') lines.push((isFrenchPage ? 'Participants : ' : 'Guests: ') + guests);
+      if (date) lines.push((isFrenchPage ? 'Date souhaitée : ' : 'Preferred date: ') + date);
     }
-    if (message) lines.push(`${isFrenchPage ? 'Message' : 'Message'} : ${message}`);
+    if (message) lines.push((isFrenchPage ? 'Message : ' : 'Message: ') + message);
     return { intent, tourName, text: lines.join('\n') };
   }
 
   function validateBookingForm() {
     const status = document.getElementById('bkStatus');
     const intent = bookingModal.getAttribute('data-intent');
-    const required = [
-      [document.getElementById('bk-name'), 'your name'],
-      [document.getElementById('bk-phone'), 'your phone number'],
-      [document.getElementById('bk-email'), 'your email'],
-    ];
-    if (intent === 'book') {
-      required.push([document.getElementById('bk-guests'), 'the number of guests']);
-      required.push([document.getElementById('bk-date'), 'a date']);
-    }
-    for (const [el, label] of required) {
-      if (!el.value.trim()) {
-        if (status) { status.textContent = `Please fill in ${label}.`; status.classList.remove('success'); status.classList.add('error'); }
-        el.focus();
-        return false;
-      }
-    }
+    const nameEl = document.getElementById('bk-name');
+    const phoneEl = document.getElementById('bk-phone');
     const emailEl = document.getElementById('bk-email');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
-      if (status) { status.textContent = 'Please enter a valid email address.'; status.classList.remove('success'); status.classList.add('error'); }
-      emailEl.focus();
+    const guestsEl = document.getElementById('bk-guests');
+    const dateEl = document.getElementById('bk-date');
+    const fail = (message, field) => {
+      if (status) { status.textContent = message; status.classList.remove('success'); status.classList.add('error'); }
+      field.focus();
       return false;
+    };
+    if (!nameEl.value.trim()) return fail(isFrenchPage ? 'Veuillez saisir votre nom.' : 'Please enter your name.', nameEl);
+    const phone = phoneEl.value.trim();
+    const email = emailEl.value.trim();
+    if (!phone && !email) return fail(isFrenchPage ? 'Veuillez indiquer une adresse e-mail ou un numéro de téléphone / WhatsApp pour que nous puissions vous répondre.' : 'Please provide either an email address or a phone / WhatsApp number so we can reply.', emailEl);
+    if (phone && !/^\+?[0-9]{7,15}$/.test(phone)) return fail(isFrenchPage ? 'Veuillez saisir un numéro valide de 7 à 15 chiffres, avec un + facultatif au début et sans espaces.' : 'Please enter a valid phone number using 7–15 digits, with an optional + at the beginning and no spaces.', phoneEl);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(isFrenchPage ? 'Veuillez saisir une adresse e-mail valide.' : 'Please enter a valid email address.', emailEl);
+    if (intent === 'book') {
+      if (!guestsEl.value.trim()) return fail(isFrenchPage ? 'Veuillez indiquer le nombre de participants.' : 'Please fill in the number of guests.', guestsEl);
+      if (!Number.isInteger(Number(guestsEl.value)) || Number(guestsEl.value) < 1) return fail(isFrenchPage ? 'Veuillez indiquer au moins un participant.' : 'Please enter at least one guest.', guestsEl);
+      if (!dateEl.value) return fail(isFrenchPage ? 'Veuillez indiquer une date.' : 'Please fill in a date.', dateEl);
+      if (dateEl.value < dateEl.min) return fail(isFrenchPage ? 'Veuillez choisir la date du jour ou une date ultérieure.' : 'Please choose today or a future date.', dateEl);
     }
     return true;
   }
 
   document.getElementById('bkSendWhatsApp').addEventListener('click', () => {
     if (!validateBookingForm()) return;
-    const { text } = buildBookingMessage();
-    window.open('https://wa.me/212628921377?text=' + encodeURIComponent(text), '_blank');
+    const result = buildBookingMessage();
+    window.open('https://wa.me/212628921377?text=' + encodeURIComponent(result.text), '_blank', 'noopener,noreferrer');
   });
 
-  document.getElementById('bkSendEmail').addEventListener('click', async (event) => {
+  document.getElementById('bkSendEmail').addEventListener('click', async event => {
     if (!validateBookingForm()) return;
-    const { intent, tourName, text } = buildBookingMessage();
-    const subject = (intent === 'book' ? (isFrenchPage ? 'Demande de réservation — ' : 'Booking request — ') : (isFrenchPage ? 'Renseignements sur — ' : 'Question about — ')) + tourName;
+    const result = buildBookingMessage();
+    const subject = (result.intent === 'book' ? (isFrenchPage ? 'Demande de réservation — ' : 'Booking request — ') : (isFrenchPage ? 'Renseignements sur — ' : 'Question about — ')) + result.tourName;
     const payload = {
       subject,
       name: document.getElementById('bk-name').value.trim(),
       phone: document.getElementById('bk-phone').value.trim(),
       email: document.getElementById('bk-email').value.trim(),
-      tour: tourName,
+      tour: result.tourName,
       tour_format: document.getElementById('bk-option').value,
       total_guests: document.getElementById('bk-guests').value,
       preferred_date: document.getElementById('bk-date').value,
       message: document.getElementById('bk-message').value.trim(),
-      request_details: text
+      request_details: result.text
     };
     await sendFormSubmission(payload, document.getElementById('bkStatus'), event.currentTarget);
   });
