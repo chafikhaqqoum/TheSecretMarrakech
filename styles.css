@@ -1381,3 +1381,12 @@ a.btn[href*="contact.html"]:active,
     min-height: 344px;
   }
 }
+
+
+/* Homepage hero: four lines on desktop, preserve the five-line mobile treatment. */
+.home-page .hero h1 .hero-desktop-line{display:block}
+.home-page .hero h1 .hero-mobile-line{display:none}
+@media(max-width:640px){
+  .home-page .hero h1 .hero-desktop-line{display:none}
+  .home-page .hero h1 .hero-mobile-line{display:block}
+}
