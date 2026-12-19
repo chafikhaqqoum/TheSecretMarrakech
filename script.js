@@ -185,17 +185,6 @@ document.querySelectorAll('[data-experience-group]').forEach(group => {
       return img;
     });
 
-    const pagination = document.createElement('div');
-    pagination.className = 'card-photo-pagination';
-    pagination.setAttribute('aria-hidden', 'true');
-    const indicators = images.map((_, index) => {
-      const dot = document.createElement('span');
-      if (index === 0) dot.classList.add('active');
-      pagination.appendChild(dot);
-      return dot;
-    });
-    photo.appendChild(pagination);
-
     let current = 0;
     let pointerStartX = null;
     let pointerStartY = null;
@@ -208,7 +197,6 @@ document.querySelectorAll('[data-experience-group]').forEach(group => {
         slide.classList.toggle('active', active);
         slide.setAttribute('aria-hidden', String(!active));
       });
-      indicators.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === current));
       photo.setAttribute('aria-label', isFrenchPage ? `Photo ${current + 1} sur ${slides.length}. Faites glisser pour voir les autres images.` : `Photo ${current + 1} of ${slides.length}. Swipe or drag to see more images.`);
     }
 
@@ -262,6 +250,47 @@ document.querySelectorAll('[data-slider]').forEach(slider => {
     slides[current].classList.add('active');
     if (dots[current]) dots[current].classList.add('active');
   }
+
+  // Allow the detailed gallery to be swiped on touchscreens or dragged with a mouse.
+  slider.classList.add('is-manually-slidable');
+  slider.setAttribute('tabindex', '0');
+  slider.setAttribute('role', 'region');
+  slider.setAttribute('aria-roledescription', 'carousel');
+  slider.setAttribute('aria-label', isFrenchPage ? 'Galerie de photos. Faites glisser pour voir les autres images.' : 'Photo gallery. Swipe or drag to see more images.');
+  let pointerStartX = null;
+  let pointerStartY = null;
+  let suppressSliderClick = false;
+
+  slider.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    pointerStartX = event.clientX;
+    pointerStartY = event.clientY;
+    if (slider.setPointerCapture) slider.setPointerCapture(event.pointerId);
+  });
+  slider.addEventListener('pointerup', event => {
+    if (pointerStartX === null || pointerStartY === null) return;
+    const deltaX = event.clientX - pointerStartX;
+    const deltaY = event.clientY - pointerStartY;
+    pointerStartX = pointerStartY = null;
+    if (Math.abs(deltaX) < 35 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+    show(current + (deltaX < 0 ? 1 : -1));
+    syncAuto();
+    suppressSliderClick = true;
+    setTimeout(() => { suppressSliderClick = false; }, 0);
+  });
+  slider.addEventListener('pointercancel', () => { pointerStartX = pointerStartY = null; });
+  slider.addEventListener('click', event => {
+    if (!suppressSliderClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressSliderClick = false;
+  }, true);
+  slider.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    syncAuto();
+  });
 
   function stopAuto() {
     clearInterval(timer);
