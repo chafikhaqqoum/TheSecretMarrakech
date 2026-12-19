@@ -169,7 +169,7 @@ document.querySelectorAll('[data-experience-group]').forEach(group => {
     photo.replaceChildren();
     photo.classList.add('card-photo-slider');
     photo.dataset.cardSliderReady = 'true';
-    photo.setAttribute('aria-label', 'Photo gallery. Swipe or drag to see more images.');
+    photo.setAttribute('aria-label', isFrenchPage ? 'Galerie de photos. Faites glisser pour voir les autres images.' : 'Photo gallery. Swipe or drag to see more images.');
     photo.setAttribute('aria-roledescription', 'carousel');
 
     const slides = images.map((image, index) => {
@@ -209,13 +209,14 @@ document.querySelectorAll('[data-experience-group]').forEach(group => {
         slide.setAttribute('aria-hidden', String(!active));
       });
       indicators.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === current));
-      photo.setAttribute('aria-label', `Photo ${current + 1} of ${slides.length}. Swipe or drag to see more images.`);
+      photo.setAttribute('aria-label', isFrenchPage ? `Photo ${current + 1} sur ${slides.length}. Faites glisser pour voir les autres images.` : `Photo ${current + 1} of ${slides.length}. Swipe or drag to see more images.`);
     }
 
     photo.addEventListener('pointerdown', event => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       pointerStartX = event.clientX;
       pointerStartY = event.clientY;
+      if (photo.setPointerCapture) photo.setPointerCapture(event.pointerId);
     });
     photo.addEventListener('pointerup', event => {
       if (pointerStartX === null || pointerStartY === null) return;
