@@ -148,6 +148,101 @@ if (reviewsSlider) {
   });
 }
 
+/* ---------- User-controlled photo galleries in tour and activity cards ---------- */
+document.querySelectorAll('[data-experience-group]').forEach(group => {
+  const cards = Array.from(group.querySelectorAll('.tour-card[data-target]'));
+  const details = Array.from(group.querySelectorAll('[data-tour-section]'));
+
+  cards.forEach(card => {
+    const detail = details.find(section => section.id === card.dataset.target);
+    const photo = card.querySelector('.tour-photo');
+    const sourceSlider = detail && detail.querySelector('[data-slider]');
+    if (!photo || !sourceSlider || photo.dataset.cardSliderReady === 'true') return;
+
+    const sourceImages = Array.from(sourceSlider.querySelectorAll('.tour-slide[src]'));
+    if (sourceImages.length < 2) return;
+
+    const images = sourceImages.map(source => ({
+      src: source.getAttribute('src'),
+      alt: source.getAttribute('alt') || ''
+    }));
+    photo.replaceChildren();
+    photo.classList.add('card-photo-slider');
+    photo.dataset.cardSliderReady = 'true';
+    photo.setAttribute('aria-label', isFrenchPage ? 'Galerie de photos. Faites glisser pour voir les autres images.' : 'Photo gallery. Swipe or drag to see more images.');
+    photo.setAttribute('aria-roledescription', 'carousel');
+
+    const slides = images.map((image, index) => {
+      const img = document.createElement('img');
+      img.className = 'card-photo-slide' + (index === 0 ? ' active' : '');
+      img.src = image.src;
+      img.alt = image.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      img.setAttribute('aria-hidden', String(index !== 0));
+      photo.appendChild(img);
+      return img;
+    });
+
+    const pagination = document.createElement('div');
+    pagination.className = 'card-photo-pagination';
+    pagination.setAttribute('aria-hidden', 'true');
+    const indicators = images.map((_, index) => {
+      const dot = document.createElement('span');
+      if (index === 0) dot.classList.add('active');
+      pagination.appendChild(dot);
+      return dot;
+    });
+    photo.appendChild(pagination);
+
+    let current = 0;
+    let pointerStartX = null;
+    let pointerStartY = null;
+    let suppressClick = false;
+
+    function showCardPhoto(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === current;
+        slide.classList.toggle('active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      indicators.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === current));
+      photo.setAttribute('aria-label', isFrenchPage ? `Photo ${current + 1} sur ${slides.length}. Faites glisser pour voir les autres images.` : `Photo ${current + 1} of ${slides.length}. Swipe or drag to see more images.`);
+    }
+
+    photo.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
+      if (photo.setPointerCapture) photo.setPointerCapture(event.pointerId);
+    });
+    photo.addEventListener('pointerup', event => {
+      if (pointerStartX === null || pointerStartY === null) return;
+      const deltaX = event.clientX - pointerStartX;
+      const deltaY = event.clientY - pointerStartY;
+      pointerStartX = pointerStartY = null;
+      if (Math.abs(deltaX) < 35 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+      showCardPhoto(current + (deltaX < 0 ? 1 : -1));
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    });
+    photo.addEventListener('pointercancel', () => { pointerStartX = pointerStartY = null; });
+    photo.addEventListener('click', event => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }, true);
+    card.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showCardPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+  });
+});
+
 /* ---------- Tour photo sliders (auto-advance + dots) ---------- */
 document.querySelectorAll('[data-slider]').forEach(slider => {
   const slides = Array.from(slider.querySelectorAll('.tour-slide')).filter(img => img.getAttribute('src'));
@@ -235,7 +330,7 @@ async function sendFormSubmission(payload, statusEl, button) {
       throw new Error(detail || (isFrenchPage ? 'Le service e-mail n’a pas pu accepter votre message. Veuillez réessayer par WhatsApp.' : 'The email service could not accept your message. Please try WhatsApp instead.'));
     }
     if (statusEl) {
-      statusEl.textContent = isFrenchPage ? 'Merci ! Votre message a bien été envoyé. Chafik vous répondra dès que possible.' : 'Thank you! Your message has been sent successfully. Chafik will get back to you soon.';
+      statusEl.textContent = isFrenchPage ? 'Merci ! Votre message a bien été envoyé. Nous vous répondrons dès que possible.' : 'Thank you! Your message has been sent successfully. We will get back to you soon.';
       statusEl.classList.remove('error');
       statusEl.classList.add('success');
     }
@@ -341,18 +436,27 @@ if (bookingModal && bookingOverlay && bookingModalClose && bookingForm) {
     const guests = document.getElementById('bk-guests').value;
     const date = document.getElementById('bk-date').value;
     const message = document.getElementById('bk-message').value.trim();
+
     const lines = [
-      (isFrenchPage ? 'Nom : ' : 'Name: ') + name,
-      phone ? (isFrenchPage ? 'Téléphone : ' : 'Phone: ') + phone : '',
-      email ? (isFrenchPage ? 'E-mail : ' : 'Email: ') + email : ''
-    ].filter(Boolean);
+      isFrenchPage ? `Bonjour, je m'appelle ${name}.` : `Hi, my name is ${name}.`,
+      '',
+      intent === 'info'
+        ? (isFrenchPage
+          ? `Je suis intéressé(e) par votre visite / activité : ${tourName}. Merci de m'envoyer plus de détails.`
+          : `I'm interested in your tour/activity: ${tourName}. Please send me more details.`)
+        : (isFrenchPage
+          ? `Je souhaite réserver votre visite / activité : ${tourName}.`
+          : `I'd like to book your tour/activity: ${tourName}.`)
+    ];
+
+    if (phone) lines.push((isFrenchPage ? 'Téléphone : ' : 'Phone: ') + phone);
+    if (email) lines.push((isFrenchPage ? 'E-mail : ' : 'Email: ') + email);
+
     if (intent === 'book') {
-      lines.push('\n' + (isFrenchPage ? 'Bonjour ! Je souhaite réserver : ' : "Hi! I'd like to book: ") + tourName);
       lines.push((isFrenchPage ? 'Format de visite : ' : 'Tour format: ') + (option === 'Private' ? (isFrenchPage ? 'Visite privée' : 'Private tour') : (isFrenchPage ? 'Petit groupe partagé avec d’autres voyageurs' : 'Public small-group — shared with other guests')));
       if (guests) lines.push((isFrenchPage ? 'Nombre de participants : ' : 'Total guests: ') + guests);
-      if (date) lines.push((isFrenchPage ? 'Date souhaitée : ' : 'Date: ') + date);
+      if (date) lines.push((isFrenchPage ? 'Date souhaitée : ' : 'Preferred date: ') + date);
     } else {
-      lines.push('\n' + (isFrenchPage ? 'Bonjour ! J’aimerais des renseignements sur : ' : 'Hi! I have a question about: ') + tourName);
       if (guests && guests !== '2') lines.push((isFrenchPage ? 'Participants : ' : 'Guests: ') + guests);
       if (date) lines.push((isFrenchPage ? 'Date souhaitée : ' : 'Preferred date: ') + date);
     }
