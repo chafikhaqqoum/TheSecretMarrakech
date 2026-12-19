@@ -1428,30 +1428,21 @@ a.btn[href*="contact.html"]:active,
   pointer-events: none;
 }
 .tour-photo .card-photo-slide.active { opacity: 1; }
-.tour-photo .card-photo-pagination {
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  right: 0;
-  bottom: 12px;
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-  pointer-events: none;
-}
-.tour-photo .card-photo-pagination span {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 50%;
-  background: rgba(23,38,42,.35);
-  box-shadow: 0 1px 4px rgba(0,0,0,.25);
-}
-.tour-photo .card-photo-pagination span.active {
-  background: #fff;
-  transform: scale(1.2);
-}
 @media (prefers-reduced-motion: reduce) {
   .tour-photo .card-photo-slide { transition: none; }
+}
+
+
+/* Make the full-size tour and activity galleries manually swipeable. */
+.tour-slider.is-manually-slidable {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.tour-slider.is-manually-slidable:active {
+  cursor: grabbing;
+}
+.tour-slider.is-manually-slidable:focus-visible {
+  outline: 2px solid var(--majorelle);
+  outline-offset: 4px;
 }
