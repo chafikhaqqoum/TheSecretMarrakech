@@ -460,7 +460,7 @@ if (bookingModal && bookingOverlay && bookingModalClose && bookingForm) {
       if (date) lines.push((isFrenchPage ? 'Date souhaitée : ' : 'Preferred date: ') + date);
     }
     if (message) lines.push((isFrenchPage ? 'Message : ' : 'Message: ') + message);
-    return { intent, tourName, text: lines.join('\\n') };
+    return { intent, tourName, text: lines.join('\n') };
   }
 
   function validateBookingForm() {
