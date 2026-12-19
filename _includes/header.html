@@ -1,16 +1,16 @@
 <header id="siteHeader">
   <nav class="wrap">
-    <a href="index.html" class="brand">
+    <a href="{% if page.url contains "/fr/" %}/fr/{% else %}/{% endif %}" class="brand">
       <img class="brand-mark" src="/images/brand-logo.webp" alt="The Secret Marrakech logo" width="30">
       The Secret <span>Marrakech</span>
     </a>
     <div class="nav-links">
-      <a href="index.html"{% if page.url == "/" or page.url == "/index.html" or page.url == "/fr/" or page.url == "/fr/index.html" %} aria-current="page" class="active-nav"{% endif %}>{% if page.url contains "/fr/" %}Accueil{% else %}Home{% endif %}</a>
+      <a href="{% if page.url contains "/fr/" %}/fr/{% else %}/{% endif %}"{% if page.url == "/" or page.url == "/index.html" or page.url == "/fr/" or page.url == "/fr/index.html" %} aria-current="page" class="active-nav"{% endif %}>{% if page.url contains "/fr/" %}Accueil{% else %}Home{% endif %}</a>
       <a href="about.html"{% if page.url contains "about" %} aria-current="page" class="active-nav"{% endif %}>{% if page.url contains "/fr/" %}À propos{% else %}About{% endif %}</a>
       <a href="tours.html"{% if page.url contains "tours" or page.url contains "activities" %} aria-current="page" class="active-nav"{% endif %}>{% if page.url contains "/fr/" %}Visites{% else %}Tours{% endif %}</a>
       <a href="services.html"{% if page.url contains "services" %} aria-current="page" class="active-nav"{% endif %}>{% if page.url contains "/fr/" %}Services{% else %}Services{% endif %}</a>
       <a href="marrakech-travel-guide.html"{% if page.url contains "marrakech-travel-guide" or page.url contains "things-to-do-in-marrakech" or page.url contains "marrakech-medina-guide" or page.url contains "marrakech-souks-guide" or page.url contains "is-marrakech-safe" or page.url contains "best-time-to-visit-marrakech" or page.url contains "day-trips-from-marrakech" or page.url contains "what-to-eat-in-marrakech" or page.url contains "marrakech-3-day-itinerary" %} aria-current="page" class="active-nav"{% endif %}>{% if page.url contains "/fr/" %}Guide{% else %}Guide{% endif %}</a>
-      <a href="FAQ.html"{% if page.url contains "FAQ" %} aria-current="page" class="active-nav"{% endif %}>FAQ</a>
+      <a href="{% if page.url contains "/fr/" %}/fr/faq.html{% else %}/faq.html{% endif %}"{% if page.url contains "faq" %} aria-current="page" class="active-nav"{% endif %}>FAQ</a>
       <a href="contact.html"{% if page.url contains "contact" %} aria-current="page" class="active-nav"{% endif %}>{% if page.url contains "/fr/" %}Contact{% else %}Contact{% endif %}</a>
     </div>
     <a href="{% if page.url contains "/fr/" %}/{% else %}/fr/{% endif %}" class="language-switch" data-language-switch>{% if page.url contains "/fr/" %}EN{% else %}FR{% endif %}</a>
