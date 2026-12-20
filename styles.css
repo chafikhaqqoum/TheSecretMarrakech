@@ -1446,3 +1446,18 @@ a.btn[href*="contact.html"]:active,
   outline: 2px solid var(--majorelle);
   outline-offset: 4px;
 }
+
+
+/* Home mobile hero: lift the full copy block so the primary CTA stays visible
+   without scrolling, while keeping the existing five-line headline and alignment. */
+@media (max-width: 640px) {
+  .home-page .hero-inner {
+    padding-bottom: clamp(72px, 9vh, 92px);
+  }
+  .home-page .hero p.sub {
+    margin-top: 18px;
+  }
+  .home-page .hero-ctas {
+    margin-top: 24px;
+  }
+}
