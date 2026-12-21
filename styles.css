@@ -1461,3 +1461,11 @@ a.btn[href*="contact.html"]:active,
     margin-top: 24px;
   }
 }
+
+/* Half-star display for review-platform ratings. */
+.platform-info .stars .half-star {
+  color: transparent;
+  background: linear-gradient(90deg, var(--saffron-deep) 50%, #dadce0 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
