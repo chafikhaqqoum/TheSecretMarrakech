@@ -663,6 +663,17 @@ if (contactForm) {
 
 /* ---------- English / French page switch ---------- */
 (() => {
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (mobileMenu && !mobileMenu.querySelector('[data-language-switch]')) {
+    const mobileSwitch = document.createElement('a');
+    mobileSwitch.href = '#';
+    mobileSwitch.className = 'language-switch mobile-language-switch';
+    mobileSwitch.setAttribute('data-language-switch', '');
+    mobileSwitch.textContent = 'FR';
+    const planTripLink = mobileMenu.querySelector('[data-plan-trip-trigger]');
+    mobileMenu.insertBefore(mobileSwitch, planTripLink || null);
+  }
+
   const switches = document.querySelectorAll('[data-language-switch]');
   if (!switches.length) return;
   const path = window.location.pathname;
