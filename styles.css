@@ -162,7 +162,17 @@
 .tours-grid{grid-template-columns:repeat(4,1fr)}
 @media(max-width:1100px){.tours-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
-  .tours-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 0 22px}
+  .tours-grid{
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:8px 0 22px;
+  }
   .tours-grid::-webkit-scrollbar{display:none}
   .tours-grid .tour-card{flex:0 0 78%;scroll-snap-align:start}
 }
