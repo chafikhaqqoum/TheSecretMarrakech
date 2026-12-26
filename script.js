@@ -330,7 +330,7 @@ document.querySelectorAll('[data-slider]').forEach(slider => {
 });
 
 /* ---------- Email form delivery (Web3Forms) ---------- */
-const WEB3FORMS_ACCESS_KEY = 'e5bcc737-8362-4f25-8c0b-689a947f3dad';
+const WEB3FORMS_ACCESS_KEY = '05a57572-7aaa-4e6b-af8f-e4511f748269';
 
 async function sendFormSubmission(payload, statusEl, button) {
   button.disabled = true;
