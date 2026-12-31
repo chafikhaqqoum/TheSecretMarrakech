@@ -398,7 +398,7 @@ if (bookingModal && bookingOverlay && bookingModalClose && bookingForm) {
     const status = document.getElementById('bkStatus');
     if (status) { status.textContent = ''; status.classList.remove('success', 'error'); }
     if (intent === 'book') {
-      bookingTitle.textContent = isFrenchPage ? 'Réserver votre visite' : 'Book your tour';
+      bookingTitle.textContent = isFrenchPage ? 'Vérifier les disponibilités' : 'Check availability';
       bookingNote.textContent = isFrenchPage ? 'Indiquez vos dates ici, puis confirmez directement avec Chafik sur WhatsApp ou par e-mail. Aucun paiement automatique ne sera effectué.' : "You'll pick your dates here, then confirm everything with Chafik directly on WhatsApp or email — nothing is auto-charged.";
       bkMessageOptional.style.display = 'inline';
       document.getElementById('bk-guests').required = true;
