@@ -25,18 +25,16 @@
       "@type": "CollectionPage",
       "@id": "https://www.thesecretmarrakech.com/fr/tours.html#webpage",
       "url": "https://www.thesecretmarrakech.com/fr/tours.html",
-      "name": "Visites guidées à Marrakech",
-      "breadcrumb": {
-        "@id": "https://www.thesecretmarrakech.com/fr/tours.html#breadcrumb"
-      },
-      "mainEntity": {
-        "@id": "https://www.thesecretmarrakech.com/fr/tours.html#tour-list"
-      }
+      "name": "Visites guidées privées à Marrakech",
+      "description": "Visites privées guidées à Marrakech avec des guides locaux agréés.",
+      "provider": { "@id": "https://www.thesecretmarrakech.com/#organization" },
+      "breadcrumb": { "@id": "https://www.thesecretmarrakech.com/fr/tours.html#breadcrumb" },
+      "mainEntity": { "@id": "https://www.thesecretmarrakech.com/fr/tours.html#tour-list" }
     },
     {
       "@type": "ItemList",
       "@id": "https://www.thesecretmarrakech.com/fr/tours.html#tour-list",
-      "name": "Visites guidées à Marrakech",
+      "name": "Visites guidées privées à Marrakech",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "numberOfItems": 5,
       "itemListElement": [
@@ -46,7 +44,9 @@
           "item": {
             "@type": "TouristTrip",
             "name": "Découvrez Le Marrakech Secret",
-            "url": "https://www.thesecretmarrakech.com/fr/tours.html#secret-marrakech"
+            "description": "Une visite guidée privée à pied pour découvrir la médina de Marrakech, son histoire, sa culture et la vie quotidienne au-delà des itinéraires touristiques habituels.",
+            "url": "https://www.thesecretmarrakech.com/fr/tours.html#secret-marrakech",
+            "provider": { "@id": "https://www.thesecretmarrakech.com/#organization" }
           }
         },
         {
@@ -55,7 +55,9 @@
           "item": {
             "@type": "TouristTrip",
             "name": "Savourez la cuisine de rue de Marrakech",
-            "url": "https://www.thesecretmarrakech.com/fr/tours.html#food-tour"
+            "description": "Une balade gastronomique privée pour goûter à la cuisine de rue marocaine et découvrir les saveurs locales de Marrakech.",
+            "url": "https://www.thesecretmarrakech.com/fr/tours.html#food-tour",
+            "provider": { "@id": "https://www.thesecretmarrakech.com/#organization" }
           }
         },
         {
@@ -64,7 +66,9 @@
           "item": {
             "@type": "TouristTrip",
             "name": "À la découverte des beautés de Marrakech",
-            "url": "https://www.thesecretmarrakech.com/fr/tours.html#classic-city"
+            "description": "Une visite guidée privée consacrée aux monuments historiques, à l’architecture, aux souks et aux récits de Marrakech, de la médersa Ben Youssef à Jemaa el-Fna.",
+            "url": "https://www.thesecretmarrakech.com/fr/tours.html#classic-city",
+            "provider": { "@id": "https://www.thesecretmarrakech.com/#organization" }
           }
         },
         {
@@ -73,7 +77,9 @@
           "item": {
             "@type": "TouristTrip",
             "name": "Explorez les souks cachés de Marrakech",
-            "url": "https://www.thesecretmarrakech.com/fr/tours.html#hidden-souks"
+            "description": "Une visite privée à pied à travers les souks historiques, les ateliers d’artisans et les passages moins connus de Marrakech, avec une halte chez un herboriste traditionnel.",
+            "url": "https://www.thesecretmarrakech.com/fr/tours.html#hidden-souks",
+            "provider": { "@id": "https://www.thesecretmarrakech.com/#organization" }
           }
         },
         {
@@ -82,7 +88,9 @@
           "item": {
             "@type": "TouristTrip",
             "name": "Explorez Marrakech à vélo",
-            "url": "https://www.thesecretmarrakech.com/fr/tours.html#bicycle-tour"
+            "description": "Une balade privée à vélo pour découvrir Marrakech au-delà des ruelles les plus fréquentées de la médina, avec un guide local agréé.",
+            "url": "https://www.thesecretmarrakech.com/fr/tours.html#bicycle-tour",
+            "provider": { "@id": "https://www.thesecretmarrakech.com/#organization" }
           }
         }
       ]
@@ -91,23 +99,13 @@
       "@type": "BreadcrumbList",
       "@id": "https://www.thesecretmarrakech.com/fr/tours.html#breadcrumb",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Accueil",
-          "item": "https://www.thesecretmarrakech.com/fr/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Visites guidées",
-          "item": "https://www.thesecretmarrakech.com/fr/tours.html"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.thesecretmarrakech.com/fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Visites guidées privées à Marrakech", "item": "https://www.thesecretmarrakech.com/fr/tours.html" }
       ]
     }
   ]
 }
-  </script>
+</script>
 </head>
 <body>
 
@@ -310,7 +308,7 @@
           <div class="price-row"><span>Chaque personne supplémentaire (visite privée)</span><b>+30 € / personne</b></div>
         </div>
         <div class="tour-detail-ctas">
-          <button type="button" class="btn btn-primary book-btn" data-tour="Explorez Marrakech à vélo" data-intent="book">Réserver</button>
+          <button type="button" class="btn btn-primary book-btn" data-tour="Explorez Marrakech à vélo" data-intent="book">Vérifier les disponibilités</button>
           <a class="btn btn-email" href="contact.html?tour=Explorez%20Marrakech%20%C3%A0%20v%C3%A9lo#contactForm">Demander des renseignements</a>
         </div>
       </div>
@@ -359,7 +357,7 @@
           <div class="price-row"><span>Chaque personne supplémentaire (visite privée)</span><b>+20 € / personne</b></div>
         </div>
         <div class="tour-detail-ctas">
-          <button type="button" class="btn btn-primary book-btn" data-tour="Découvrez Le Marrakech Secret" data-intent="book">Réserver</button>
+          <button type="button" class="btn btn-primary book-btn" data-tour="Découvrez Le Marrakech Secret" data-intent="book">Vérifier les disponibilités</button>
           <a class="btn btn-email" href="contact.html?tour=D%C3%A9couvrez%20Le%20Marrakech%20Secret#contactForm">Demander des renseignements</a>
         </div>
       </div>
@@ -407,7 +405,7 @@
           <div class="price-row"><span>Chaque personne supplémentaire (visite privée)</span><b>+20 € / personne</b></div>
         </div>
         <div class="tour-detail-ctas">
-          <button type="button" class="btn btn-primary book-btn" data-tour="À la découverte des beautés de Marrakech" data-intent="book">Réserver</button>
+          <button type="button" class="btn btn-primary book-btn" data-tour="À la découverte des beautés de Marrakech" data-intent="book">Vérifier les disponibilités</button>
           <a class="btn btn-email" href="contact.html?tour=%C3%80%20la%20d%C3%A9couverte%20des%20beaut%C3%A9s%20de%20Marrakech#contactForm">Demander des renseignements</a>
         </div>
       </div>
@@ -457,7 +455,7 @@
           <div class="price-row"><span>Chaque personne supplémentaire (visite privée)</span><b>+10 € / personne</b></div>
         </div>
         <div class="tour-detail-ctas">
-          <button type="button" class="btn btn-primary book-btn" data-tour="Explorez les souks cachés de Marrakech" data-intent="book">Réserver</button>
+          <button type="button" class="btn btn-primary book-btn" data-tour="Explorez les souks cachés de Marrakech" data-intent="book">Vérifier les disponibilités</button>
           <a class="btn btn-email" href="contact.html?tour=Explorez%20les%20souks%20cach%C3%A9s%20de%20Marrakech#contactForm">Demander des renseignements</a>
         </div>
       </div>
@@ -505,7 +503,7 @@
           <div class="price-row"><span>Chaque personne supplémentaire (visite privée)</span><b> +30 €</b></div>
         </div>
         <div class="tour-detail-ctas">
-          <button type="button" class="btn btn-primary book-btn" data-tour="Savourez la cuisine de rue de Marrakech" data-intent="book">Réserver</button>
+          <button type="button" class="btn btn-primary book-btn" data-tour="Savourez la cuisine de rue de Marrakech" data-intent="book">Vérifier les disponibilités</button>
           <a class="btn btn-email" href="contact.html?tour=Savourez%20la%20cuisine%20de%20rue%20de%20Marrakech#contactForm">Demander des renseignements</a>
         </div>
       </div>
