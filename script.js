@@ -461,7 +461,6 @@ if (bookingModal && bookingOverlay && bookingModalClose && bookingForm) {
     const name = document.getElementById('bk-name').value.trim();
     const phone = document.getElementById('bk-phone').value.trim();
     const email = document.getElementById('bk-email').value.trim();
-    const option = document.getElementById('bk-option').value;
     const guests = document.getElementById('bk-guests').value;
     const date = document.getElementById('bk-date').value;
     const message = document.getElementById('bk-message').value.trim();
@@ -482,7 +481,7 @@ if (bookingModal && bookingOverlay && bookingModalClose && bookingForm) {
     if (email) lines.push((isFrenchPage ? 'E-mail : ' : 'Email: ') + email);
 
     if (intent === 'book') {
-      lines.push((isFrenchPage ? 'Format de visite : ' : 'Tour format: ') + (option === 'Private' ? (isFrenchPage ? 'Visite privée' : 'Private tour') : (isFrenchPage ? 'Petit groupe partagé avec d’autres voyageurs' : 'Public small-group — shared with other guests')));
+      lines.push(isFrenchPage ? 'Format de visite : Visite privée' : 'Tour format: Private tour');
       if (guests) lines.push((isFrenchPage ? 'Nombre de participants : ' : 'Total guests: ') + guests);
       if (date) lines.push((isFrenchPage ? 'Date souhaitée : ' : 'Preferred date: ') + date);
     } else {
